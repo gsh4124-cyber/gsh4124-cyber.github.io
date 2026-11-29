@@ -23,7 +23,7 @@
   const page = (location.pathname.split("/").pop() || "index.html").replace(/\.html$/, "");
   const key = /^electric/.test(page) ? "elec" : page === "cartax" ? "car"
     : ["area", "broker", "rent"].includes(page) ? "move"
-    : /^salary/.test(page) || ["yearend", "hourly", "savings"].includes(page) ? "money" : null;
+    : /^(salary|severance|unemployment)/.test(page) || ["yearend", "hourly", "savings"].includes(page) ? "money" : null;
   if (!key) return;
   const esc = s => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
   const put = () => {
