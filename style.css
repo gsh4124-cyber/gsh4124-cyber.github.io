@@ -180,3 +180,4 @@ a.cta:hover{text-decoration:none;filter:brightness(.98)}
 
 .manual-ad:has(> ins.adsbygoogle[data-ad-status="filled"]){margin-block-start:32px}
 .manual-ad > ins.adsbygoogle[data-ad-status="unfilled"]{display:none!important}
+.vat-result-ad:has(> ins.adsbygoogle[data-ad-status="filled"]){margin-block:40px}
