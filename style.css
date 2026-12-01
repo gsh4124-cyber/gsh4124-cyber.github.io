@@ -177,3 +177,6 @@ a.cta:hover{text-decoration:none;filter:brightness(.98)}
 .continued-price{margin:8px 0 12px}
 .example-input{width:auto;min-height:44px;padding:8px 12px;border:1px solid var(--line);border-radius:10px;background:var(--paper);color:var(--ink);font-size:14px;line-height:1.35}
 .example-input:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+
+.manual-ad:has(> ins.adsbygoogle[data-ad-status="filled"]){margin-block-start:32px}
+.manual-ad > ins.adsbygoogle[data-ad-status="unfilled"]{display:none!important}
