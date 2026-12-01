@@ -32,8 +32,77 @@ function tileHTML(c) {
   return `<a class="tile${c[5] ? " new" : ""}" href="${c[0]}" data-q="${(c[1] + c[2]).toLowerCase()}"><span class="sym">${c[4]}</span><span><b>${c[1]}</b><small>${c[2]}</small></span></a>`;
 }
 
+const FAVORITES_KEY = "calculatormoa.favorites";
+function setupFavorites(here) {
+  const favorites = document.getElementById("favorite-calculators");
+  const current = CALCS.find(calc => calc[0] === here);
+  const intro = current && (document.querySelector("main .lead") || document.querySelector("main h1"));
+  if (!favorites && !intro) return;
+
+  function readFavorites() {
+    try {
+      const files = JSON.parse(localStorage.getItem(FAVORITES_KEY) || "[]");
+      if (Array.isArray(files)) {
+        return [...new Set(files)].filter(file => CALCS.some(calc => calc[0] === file));
+      }
+    } catch {}
+    return [];
+  }
+
+  let toggle;
+  if (intro) {
+    toggle = document.createElement("button");
+    toggle.type = "button";
+    toggle.className = "favorite-toggle";
+    toggle.setAttribute("aria-label", current[1] + " 즐겨찾기");
+    const status = document.createElement("span");
+    status.className = "favorite-status";
+    status.setAttribute("role", "status");
+    const controls = document.createElement("div");
+    controls.className = "favorite-controls";
+    controls.append(toggle, status);
+    intro.after(controls);
+
+    toggle.addEventListener("click", () => {
+      const files = readFavorites();
+      const saved = files.includes(here);
+      try {
+        const updated = saved ? files.filter(file => file !== here) : [...files, here];
+        localStorage.setItem(FAVORITES_KEY, JSON.stringify(updated));
+        renderFavorites();
+        status.textContent = saved ? "즐겨찾기에서 뺐어요." : "홈의 즐겨찾기에 저장했어요.";
+      } catch {
+        status.textContent = "이 브라우저에서 즐겨찾기를 저장할 수 없어요.";
+      }
+    });
+  }
+
+  function renderFavorites() {
+    const files = readFavorites();
+    if (toggle) {
+      const saved = files.includes(here);
+      toggle.setAttribute("aria-pressed", String(saved));
+      toggle.textContent = saved ? "★ 즐겨찾기" : "☆ 즐겨찾기";
+    }
+    if (favorites) {
+      favorites.querySelector(".grid").innerHTML = files.map(file =>
+        tileHTML(CALCS.find(calc => calc[0] === file))
+      ).join("");
+      favorites.querySelector(".favorites-empty").hidden = files.length > 0;
+      favorites.hidden = false;
+    }
+  }
+
+  renderFavorites();
+  window.addEventListener("storage", event => {
+    if (event.key === FAVORITES_KEY || event.key === null) renderFavorites();
+  });
+  window.addEventListener("pageshow", renderFavorites);
+}
+
 document.addEventListener("DOMContentLoaded", () => {
   const here = location.pathname.split("/").pop() || "index.html";
+  setupFavorites(here);
   const h = document.querySelector("header");
   if (h) h.innerHTML = `<div class="wrap top"><a class="logo" href="./">${SITE}</a>
     <nav aria-label="자주 쓰는 계산기">${CALCS.slice(0, 5).map(c => `<a href="${c[0]}"${c[0] === here ? ' aria-current="page" style="color:var(--ink)"' : ""}>${c[1].replace(" 계산기", "")}</a>`).join("")}</nav></div>`;
@@ -141,6 +210,7 @@ document.addEventListener("DOMContentLoaded", () => {
   document.querySelectorAll("main select").forEach(el => el.addEventListener("change", run));
   document.querySelectorAll("main input, main select").forEach(el => el.addEventListener("input", run));
   setTimeout(() => {
+    if (document.querySelector("main[data-continued-calculation]")) return;
     initialCalculationInputs = calculationInputs();
     run();
   }, 0);
