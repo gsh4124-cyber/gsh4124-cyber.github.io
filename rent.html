@@ -10,6 +10,11 @@
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "전월세 전환 계산기", "url": "https://gsh4124-cyber.github.io/rent.html", "applicationCategory": "FinanceApplication", "operatingSystem": "Any", "inLanguage": "ko", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "KRW"}}</script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "전월세 전환율 상한은 언제 적용되나요?", "acceptedAnswer": {"@type": "Answer", "text": "계약 기간 중이나 갱신할 때 기존 전세를 월세로 바꾸는 경우에 적용돼요. 새로 계약하는 경우에는 집주인과 세입자가 자유롭게 정할 수 있어요."}}, {"@type": "Question", "name": "월세를 전세로 바꾸면 보증금은 얼마나 올려야 하나요?", "acceptedAnswer": {"@type": "Answer", "text": "월세 × 12 ÷ 전환율만큼 보증금을 올리면 같은 조건이에요. 예를 들어 월세 50만 원, 전환율 5%면 보증금 1억 2천만 원이에요."}}, {"@type": "Question", "name": "전세와 월세 중 무엇이 유리한가요?", "acceptedAnswer": {"@type": "Answer", "text": "전환율이 내 예금 금리나 대출 금리보다 높으면 전세가, 낮으면 월세가 대체로 유리해요. 보증금을 돌려받지 못할 위험도 함께 따져 보세요."}}]}</script>
 <link rel="stylesheet" href="style.css?v=9">
+<style>
+.rent-example { margin: 0 0 16px; }
+.rent-example button { min-height: 44px; background: var(--accent-soft); color: var(--ink); font-size: 1rem; }
+.rent-example p { margin: 6px 0 0; }
+</style>
 <script src="common.js?v=9"></script>
 <script src="rec.js?v=2" defer></script>
 </head>
@@ -19,6 +24,10 @@
   <h1>전월세 전환 계산기</h1>
   <p class="lead">전세와 월세, 어느 쪽이 나은지 같은 기준으로 비교해 보세요.</p>
   <div class="card">
+    <div class="rent-example">
+      <button id="rent-example" type="button">보증금 1천만 원 낮추면 월세는?</button>
+      <p>전세 보증금 2억 원에서 1억 9천만 원으로 낮추는 경우예요. 전환율은 연 4.5%로 가정해요.</p>
+    </div>
     <label for="d">계산 방향</label>
     <select id="d" onchange="mode()">
       <option value="j2w">전세 → 월세</option>
@@ -34,7 +43,7 @@
     </div>
     <label for="r">전월세 전환율 (연 %)</label><input id="r" type="number" min="0" step="0.1" value="4.5">
     <button onclick="calc()">계산하기</button>
-    <div class="result" id="out"></div>
+    <div class="result" id="out" aria-live="polite"></div>
   </div>
     <section class="card article">
     <h2>전월세 전환율이란?</h2>
@@ -64,6 +73,17 @@ function calc(){
     show("out",`<div class="big">전세 환산 ${won(j)}</div>${kv("월세 보증금",won(B))}${kv("월세를 보증금으로 환산",won(M*12/r))}`);
   }
 }
+document.getElementById("rent-example").addEventListener("click", () => {
+  document.getElementById("d").value = "j2w";
+  document.querySelectorAll("#d-chips button").forEach(button => {
+    button.setAttribute("aria-pressed", String(button.dataset.v === "j2w"));
+  });
+  document.getElementById("j").value = "200,000,000";
+  document.getElementById("nb").value = "190,000,000";
+  document.getElementById("r").value = "4.5";
+  mode();
+  calc();
+});
 </script>
 </body>
 </html>
