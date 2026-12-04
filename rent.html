@@ -14,6 +14,16 @@
 .rent-example { margin: 0 0 16px; }
 .rent-example button { min-height: 44px; background: var(--accent-soft); color: var(--ink); font-size: 1rem; }
 .rent-example p { margin: 6px 0 0; }
+.rent-compare-jump { display: inline-flex; align-items: center; min-height: 44px; }
+.rent-offer-fields { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+.rent-offer-fields fieldset { min-width: 0; margin: 0; padding: 10px 12px; border: 1px solid var(--line); border-radius: 12px; }
+.rent-offer-fields legend { padding: 0 6px; font-weight: 750; }
+.rent-offer-result { margin-top: 18px; }
+.rent-offer-result table { width: 100%; table-layout: fixed; border-collapse: collapse; }
+.rent-offer-result th, .rent-offer-result td { padding: 8px 5px; border-bottom: 1px solid var(--line); text-align: start; overflow-wrap: anywhere; }
+.rent-offer-result td { font-variant-numeric: tabular-nums; }
+#rent-offer-error { color: var(--warn); font-weight: 700; }
+@media (max-width: 420px) { .rent-offer-fields { grid-template-columns: 1fr; } .rent-offer-result table { font-size: .875rem; } }
 </style>
 <script src="common.js?v=9"></script>
 <script src="rec.js?v=2" defer></script>
@@ -23,6 +33,7 @@
 <main class="wrap">
   <h1>전월세 전환 계산기</h1>
   <p class="lead">전세와 월세, 어느 쪽이 나은지 같은 기준으로 비교해 보세요.</p>
+  <a class="rent-compare-jump" href="#rent-offers">두 매물의 보증금·월세 비교하기</a>
   <div class="card">
     <div class="rent-example">
       <button id="rent-example" type="button">보증금 1천만 원 낮추면 월세는?</button>
@@ -55,8 +66,44 @@
     <p>주택임대차보호법에 따라 계약 기간 중 전세를 월세로 바꿀 때는 전환율 상한이 있어요. 상한은 한국은행 기준금리에 2%p를 더한 값이에요. 기준금리는 바뀌니 계약 전에 최신 금리를 확인하세요.</p>
       <h2>자주 묻는 질문</h2><h3 style="font-size:15px;margin:16px 0 4px">전월세 전환율 상한은 언제 적용되나요?</h3><p>계약 기간 중이나 갱신할 때 기존 전세를 월세로 바꾸는 경우에 적용돼요. 새로 계약하는 경우에는 집주인과 세입자가 자유롭게 정할 수 있어요.</p><h3 style="font-size:15px;margin:16px 0 4px">월세를 전세로 바꾸면 보증금은 얼마나 올려야 하나요?</h3><p>월세 × 12 ÷ 전환율만큼 보증금을 올리면 같은 조건이에요. 예를 들어 월세 50만 원, 전환율 5%면 보증금 1억 2천만 원이에요.</p><h3 style="font-size:15px;margin:16px 0 4px">전세와 월세 중 무엇이 유리한가요?</h3><p>전환율이 내 예금 금리나 대출 금리보다 높으면 전세가, 낮으면 월세가 대체로 유리해요. 보증금을 돌려받지 못할 위험도 함께 따져 보세요.</p>
   </section>
-  <section class="card" id="more"></section>
 </main>
+<section class="wrap" id="rent-offers" aria-labelledby="rent-offers-title" tabindex="-1">
+  <div class="card">
+    <h2 id="rent-offers-title">두 매물의 보증금·월세 비교</h2>
+    <form id="rent-offer-form">
+      <div class="rent-offer-fields">
+        <fieldset>
+          <legend>매물 A</legend>
+          <label for="offer-a-deposit">보증금 (원)</label>
+          <input id="offer-a-deposit" class="money" inputmode="numeric" required>
+          <label for="offer-a-rent">월세 (원)</label>
+          <input id="offer-a-rent" class="money" inputmode="numeric" required>
+        </fieldset>
+        <fieldset>
+          <legend>매물 B</legend>
+          <label for="offer-b-deposit">보증금 (원)</label>
+          <input id="offer-b-deposit" class="money" inputmode="numeric" required>
+          <label for="offer-b-rent">월세 (원)</label>
+          <input id="offer-b-rent" class="money" inputmode="numeric" required>
+        </fieldset>
+      </div>
+      <button type="submit">두 매물 비교하기</button>
+      <p id="rent-offer-error" role="alert" hidden></p>
+    </form>
+    <div id="rent-offer-result" class="rent-offer-result" hidden>
+      <table aria-label="두 매물의 보증금과 월세 비교">
+        <thead><tr><th scope="col">항목</th><th scope="col">매물 A</th><th scope="col">매물 B</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">보증금</th><td id="offer-a-deposit-result"></td><td id="offer-b-deposit-result"></td></tr>
+          <tr><th scope="row">월세</th><td id="offer-a-rent-result"></td><td id="offer-b-rent-result"></td></tr>
+          <tr><th scope="row">12개월 월세</th><td id="offer-a-annual"></td><td id="offer-b-annual"></td></tr>
+        </tbody>
+      </table>
+      <p id="rent-offer-difference" tabindex="-1"></p>
+    </div>
+  </div>
+</section>
+<div class="wrap"><section class="card" id="more"></section></div>
 <footer></footer>
 <script>
 function mode(){const v=document.getElementById("d").value;document.getElementById("j2w").style.display=v==="j2w"?"":"none";document.getElementById("w2j").style.display=v==="w2j"?"":"none";}
@@ -83,6 +130,46 @@ document.getElementById("rent-example").addEventListener("click", () => {
   document.getElementById("r").value = "4.5";
   mode();
   calc();
+});
+
+const offerForm = document.getElementById("rent-offer-form");
+const offerResult = document.getElementById("rent-offer-result");
+const offerError = document.getElementById("rent-offer-error");
+const offerDifference = document.getElementById("rent-offer-difference");
+const offerFields = Array.from(offerForm.querySelectorAll("input"));
+
+offerForm.addEventListener("input", () => {
+  offerError.hidden = true;
+  offerResult.hidden = true;
+});
+
+offerForm.addEventListener("submit", event => {
+  event.preventDefault();
+  const amounts = offerFields.map(field => {
+    const value = field.value.trim();
+    return MONEY_AMOUNT.test(value) ? Number(value.replace(/,/g, "")) : NaN;
+  });
+  const invalid = amounts.findIndex(amount => !Number.isSafeInteger(amount) || amount > Math.floor(Number.MAX_SAFE_INTEGER / 12));
+  if (invalid !== -1) {
+    offerResult.hidden = true;
+    offerError.textContent = "금액은 계산 가능한 범위의 0 이상 정수로 입력해 주세요.";
+    offerError.hidden = false;
+    offerFields[invalid].focus();
+    return;
+  }
+
+  amounts.forEach((amount, index) => {
+    document.getElementById(offerFields[index].id + "-result").textContent = won(amount);
+  });
+  const [depositA, rentA, depositB, rentB] = amounts;
+  document.getElementById("offer-a-annual").textContent = won(rentA * 12);
+  document.getElementById("offer-b-annual").textContent = won(rentB * 12);
+  offerDifference.textContent = "보증금 차이 " + won(Math.abs(depositB - depositA))
+    + " · 월세 차이 " + won(Math.abs(rentB - rentA))
+    + " · 12개월 월세 차이 " + won(Math.abs(rentB - rentA) * 12);
+  offerError.hidden = true;
+  offerResult.hidden = false;
+  offerDifference.focus({preventScroll:true});
 });
 </script>
 </body>
