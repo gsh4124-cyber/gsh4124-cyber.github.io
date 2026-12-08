@@ -4,10 +4,10 @@
 <meta charset="utf-8">
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4925434492393378" crossorigin="anonymous"></script>
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>평수 계산기 - 제곱미터(㎡) 평 변환 | 계산모아</title>
-<meta name="description" content="㎡를 평으로, 평을 ㎡로 바로 변환하세요. 아파트 전용면적·공급면적 평수와 자주 찾는 면적 변환표도 함께 보여드려요.">
+<title>평수 계산기 - 제곱미터(㎡) 평 변환, 가로 세로 계산 | 계산모아</title>
+<meta name="description" content="㎡를 평으로, 평을 ㎡로 바로 변환하고 방의 가로·세로 길이로도 평수를 계산하세요. 아파트 전용면적·공급면적 평수와 자주 찾는 면적 변환표도 함께 보여드려요.">
 <link rel="canonical" href="https://gsh4124-cyber.github.io/area.html">
-<meta property="og:title" content="평수 계산기 - 제곱미터(㎡) 평 변환 | 계산모아"><meta property="og:description" content="㎡를 평으로, 평을 ㎡로 바로 변환하세요. 아파트 전용면적·공급면적 평수와 자주 찾는 면적 변환표도 함께 보여드려요."><meta property="og:url" content="https://gsh4124-cyber.github.io/area.html"><meta property="og:type" content="website"><meta property="og:locale" content="ko_KR"><meta property="og:site_name" content="계산모아"><meta property="og:image" content="https://gsh4124-cyber.github.io/og-image.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
+<meta property="og:title" content="평수 계산기 - 제곱미터(㎡) 평 변환, 가로 세로 계산 | 계산모아"><meta property="og:description" content="㎡를 평으로, 평을 ㎡로 바로 변환하고 방의 가로·세로 길이로도 평수를 계산하세요. 아파트 전용면적·공급면적 평수와 자주 찾는 면적 변환표도 함께 보여드려요."><meta property="og:url" content="https://gsh4124-cyber.github.io/area.html"><meta property="og:type" content="website"><meta property="og:locale" content="ko_KR"><meta property="og:site_name" content="계산모아"><meta property="og:image" content="https://gsh4124-cyber.github.io/og-image.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "평수 계산기", "url": "https://gsh4124-cyber.github.io/area.html", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Any", "inLanguage": "ko", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "KRW"}}</script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "1평은 몇 제곱미터인가요?", "acceptedAnswer": {"@type": "Answer", "text": "1평은 약 3.3058㎡예요. 제곱미터를 평으로 바꿀 때는 0.3025를 곱하면 돼요."}}, {"@type": "Question", "name": "아파트 34평은 전용면적이 얼마인가요?", "acceptedAnswer": {"@type": "Answer", "text": "흔히 말하는 34평은 공급면적 기준이고, 전용면적은 보통 84㎡(약 25.4평)예요. 공급면적은 전용면적에 계단·복도 같은 주거 공용면적을 더한 값이에요."}}, {"@type": "Question", "name": "부동산 광고에는 왜 평 대신 ㎡를 쓰나요?", "acceptedAnswer": {"@type": "Answer", "text": "법정 계량 단위가 제곱미터라서 계약서와 광고에는 ㎡를 써야 해요. 평은 이해를 돕는 보조 단위로만 쓰여요."}}]}</script>
 <link rel="stylesheet" href="style.css?v=14">
@@ -21,8 +21,13 @@
   <p class="lead">한쪽에 입력하면 다른 쪽이 바로 바뀌어요.</p>
   <div class="card">
     <div class="row">
-      <div><label for="m2">제곱미터 (㎡)</label><input id="m2" type="number" min="0" step="any" value="84" oninput="convertArea(this)"></div>
-      <div><label for="py">평</label><input id="py" type="number" min="0" step="any" oninput="convertArea(this)"></div>
+      <div><label for="m2">제곱미터 (㎡)</label><input id="m2" type="number" min="0" step="any" value="84" oninput="clearLengths();convertArea(this)"></div>
+      <div><label for="py">평</label><input id="py" type="number" min="0" step="any" oninput="clearLengths();convertArea(this)"></div>
+    </div>
+    <p class="hint">방이나 땅의 길이를 알면 가로와 세로를 넣어 보세요.</p>
+    <div class="row">
+      <div><label for="aw">가로 (m)</label><input id="aw" type="number" min="0" step="any" placeholder="예: 3.5" oninput="measureArea()"></div>
+      <div><label for="ah">세로 (m)</label><input id="ah" type="number" min="0" step="any" placeholder="예: 4" oninput="measureArea()"></div>
     </div>
     <div class="result show" id="out" role="status"></div>
   </div>
@@ -58,6 +63,20 @@ function convertArea(source, example = false) {
   other.value = Math.round(converted * 100) / 100;
   out.innerHTML = (example ? EXAMPLE_CALCULATION : "") + `<div class="big">${f(meters)}㎡ = ${f(pyeong)}평</div>`;
   out.dataset.state = "ready";
+}
+// 가로와 세로가 모두 있으면 넓이를 ㎡ 칸에 넣어 같은 계산을 쓴다.
+function clearLengths() { document.getElementById("aw").value = document.getElementById("ah").value = ""; }
+function measureArea() {
+  const width = document.getElementById("aw"), height = document.getElementById("ah"), m2 = document.getElementById("m2");
+  if (width.validity.valid && height.validity.valid && (!width.value || !height.value)) return;
+  if (!width.validity.valid || !height.validity.valid) {
+    const out = document.getElementById("out");
+    out.textContent = "입력 범위를 확인해 주세요.";
+    out.dataset.state = "invalid";
+    return;
+  }
+  m2.value = Math.round(width.value * height.value * 100) / 100;
+  convertArea(m2);
 }
 document.addEventListener("DOMContentLoaded",()=>{convertArea(document.getElementById("m2"), true);
   document.getElementById("tbl").innerHTML+=[33,49,59,74,84,99,114,135].map(m=>`<tr><td>${m}㎡</td><td>${f(m/K)}평</td></tr>`).join("");});
