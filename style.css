@@ -1,11 +1,11 @@
 @import url("https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css");
 :root{
-  --bg:#f2f4f6;--paper:#ffffff;--ink:#191f28;--muted:#4e5968;--faint:#8b95a1;--line:#e5e8eb;
-  --accent:#3182f6;--accent-ink:#fff;--accent-soft:#e8f3ff;--warn:#f04452;--field:#f2f4f6;
+  --bg:#f2f4f6;--paper:#ffffff;--ink:#191f28;--muted:#4e5968;--faint:#636d79;--line:#e5e8eb;
+  --accent:#1b66d6;--accent-ink:#fff;--accent-soft:#e8f3ff;--warn:#f04452;--field:#f2f4f6;
   --radius:20px;--shadow:0 2px 12px -4px rgba(0,27,55,.08);
 }
 @media (prefers-color-scheme:dark){
-  :root{--bg:#101318;--paper:#1b1f26;--ink:#f2f4f6;--muted:#b0b8c1;--faint:#8b95a1;--line:#2c323b;--accent:#4c9bff;--accent-ink:#fff;--accent-soft:#1c2b40;--field:#252a33;--shadow:none}
+  :root{--bg:#101318;--paper:#1b1f26;--ink:#f2f4f6;--muted:#b0b8c1;--faint:#9aa4b0;--line:#2c323b;--accent:#4c9bff;--accent-ink:#0b1524;--accent-soft:#1c2b40;--field:#252a33;--shadow:none}
 }
 *{box-sizing:border-box}
 html{-webkit-text-size-adjust:100%}
@@ -190,3 +190,5 @@ a.cta:hover{text-decoration:none;filter:brightness(.98)}
 /* 머리글이 채워지기 전에도 같은 높이를 유지하고, 제목이 머리글에 붙지 않게 한다 */
 header:empty{box-sizing:border-box;height:59px}
 main.wrap>h1:first-child{margin-top:24px}
+/* 손가락으로 누르기 쉬운 표 안의 링크와 전체 보기 링크 */
+.tbl td a,td>a,#more p a,#more>a,main p>a:only-child{padding-block:4px}
