@@ -107,7 +107,7 @@ document.addEventListener("DOMContentLoaded", () => {
   if (h) h.innerHTML = `<div class="wrap top"><a class="logo" href="./">${SITE}</a>
     <nav aria-label="자주 쓰는 계산기">${CALCS.slice(0, 5).map(c => `<a href="${c[0]}"${c[0] === here ? ' aria-current="page" style="color:var(--ink)"' : ""}>${c[1].replace(" 계산기", "")}</a>`).join("")}</nav></div>`;
   const f = document.querySelector("footer");
-  if (f) f.innerHTML = `<a href="about.html">서비스 소개</a> · <a href="privacy.html">개인정보처리방침</a> · <a href="contact.html">문의</a><br>계산 결과는 참고용이며 실제 금액은 금융기관·법령 기준에 따라 달라질 수 있습니다.<br>© ${new Date().getFullYear()} 계산모아`;
+  if (f) f.innerHTML = `<a href="about.html">서비스 소개</a> · <a href="privacy.html">개인정보처리방침</a> · <a href="contact.html">문의</a><br><a href="https://random-ppobgi.pages.dev/">랜덤뽑기</a> · <a href="https://pc-checkup.pages.dev/">PC·휴대폰 점검</a><br>계산 결과는 참고용이며 실제 금액은 금융기관·법령 기준에 따라 달라질 수 있습니다.<br>© ${new Date().getFullYear()} 계산모아`;
   const more = document.querySelector("#more");
   if (more) {
     const me = CALCS.find(c => c[0] === here);
@@ -189,6 +189,35 @@ document.addEventListener("DOMContentLoaded", () => {
   };
 });
 
+// 계산 결과를 이름, 금액, 주소와 함께 글자로 복사한다. 입력값은 주소에 넣지 않는다.
+document.addEventListener("DOMContentLoaded", () => {
+  const out = document.getElementById("out");
+  if (!out || !out.classList.contains("result")) return;
+  const box = document.createElement("div"), button = document.createElement("button"), status = document.createElement("span");
+  box.className = "result-copy";
+  button.type = "button";
+  button.textContent = "결과 복사";
+  status.setAttribute("role", "status");
+  box.append(button, status);
+  out.after(box);
+  button.addEventListener("click", async () => {
+    const copy = out.cloneNode(true);
+    copy.querySelectorAll("table, button, a, input, select, .hint, .manual-ad, ins, script").forEach(el => el.remove());
+    copy.querySelectorAll(".kv > span").forEach(el => el.append(": "));
+    copy.querySelectorAll("div, p, li, tr, h2, h3, br").forEach(el => el.append("\n"));
+    copy.querySelectorAll("td, th").forEach(el => el.append(" "));
+    const name = (CALCS.find(c => c[0] === location.pathname.split("/").pop()) || [, "계산 결과"])[1];
+    const lines = copy.textContent.split("\n").map(line => line.replace(/\s+/g, " ").trim()).filter(Boolean);
+    try {
+      await navigator.clipboard.writeText([name, ...lines, location.origin + location.pathname].join("\n"));
+      status.textContent = "복사했어요.";
+    } catch {
+      status.textContent = "복사하지 못했어요. 결과를 길게 눌러 복사해 주세요.";
+    }
+    setTimeout(() => { status.textContent = ""; }, 4000);
+  });
+});
+
 // 쉬운 입력: 선택 버튼(chips)과 입력하면 바로 계산
 const chip = id => { const b = document.querySelector("#" + id + " [aria-pressed=true]"); return b ? b.dataset.v : null; };
 document.addEventListener("click", e => {
@@ -209,11 +238,12 @@ document.addEventListener("DOMContentLoaded", () => {
   const run = () => { const a = window.alert; window.alert = () => {}; window.QUIET = true; try { calc(); } catch (e) {} window.QUIET = false; window.alert = a; };
   document.querySelectorAll("main select").forEach(el => el.addEventListener("change", run));
   document.querySelectorAll("main input, main select").forEach(el => el.addEventListener("input", run));
-  setTimeout(() => {
+  // window에는 문서의 다른 준비 작업이 모두 끝난 뒤 도착한다. 화면을 그리기 전에 예시를 채워 밀림을 줄인다.
+  window.addEventListener("DOMContentLoaded", () => {
     if (document.querySelector("main[data-continued-calculation]")) return;
     initialCalculationInputs = calculationInputs();
     run();
-  }, 0);
+  }, { once: true });
 });
 
 // Anonymous page and performance counts; never read form fields or storage.
