@@ -11,7 +11,7 @@
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "연봉 실수령액 계산기", "url": "https://gsh4124-cyber.github.io/salary.html", "applicationCategory": "FinanceApplication", "operatingSystem": "Any", "inLanguage": "ko", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "KRW"}}</script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "계산 결과와 실제 급여명세서가 조금 다른 이유는 뭔가요?", "acceptedAnswer": {"@type": "Answer", "text": "회사는 국세청 간이세액표와 직원이 신고한 부양가족 수로 매달 소득세를 떼요. 이 계산은 1년 세금을 12로 나눈 추정치라 몇천 원에서 몇만 원 차이가 날 수 있고, 그 차이는 연말정산에서 정산돼요."}}, {"@type": "Question", "name": "식대는 얼마까지 세금이 없나요?", "acceptedAnswer": {"@type": "Answer", "text": "회사가 지급하는 식대는 월 20만 원까지 비과세예요. 비과세액이 많을수록 4대보험료와 소득세가 줄어 실수령액이 늘어요."}}, {"@type": "Question", "name": "연봉에 퇴직금이 포함돼 있으면 어떻게 넣나요?", "acceptedAnswer": {"@type": "Answer", "text": "퇴직금 포함 연봉은 13개월로 나눠 받는 구조예요. 연봉 × 12 ÷ 13을 퇴직금 제외 연봉으로 넣으면 실제 월급에 가깝게 계산돼요."}}]}</script>
 <link rel="icon" href="/favicon.ico" sizes="48x48"><link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="/apple-touch-icon.png"><meta name="theme-color" content="#f2f4f6" media="(prefers-color-scheme: light)"><meta name="theme-color" content="#101318" media="(prefers-color-scheme: dark)">
-<link rel="stylesheet" href="style.css?v=15">
+<link rel="stylesheet" href="style.css?v=16">
 <script src="common.js?v=12"></script>
 <script src="rec.js?v=2" defer></script>
 </head>
@@ -21,6 +21,12 @@
   <h1>연봉 실수령액 계산기 <small style="font-size:14px;color:var(--muted)">2026년 기준</small></h1>
   <p class="lead">세금과 4대보험을 떼고 매달 통장에 들어오는 돈을 계산해요.</p>
   <div class="card">
+    <div class="calc-example-buttons" role="group" aria-label="연봉 예시">
+      <button type="button" data-salary="30000000">연봉 3,000만 원</button>
+      <button type="button" data-salary="40000000">연봉 4,000만 원</button>
+      <button type="button" data-salary="50000000">연봉 5,000만 원</button>
+    </div>
+    <p class="hint">예시를 누르면 현재 비과세액과 부양가족 수로 계산해요.</p>
     <label for="y">연봉 (원, 퇴직금 제외)</label>
     <input id="y" class="money" value="40,000,000">
     <div class="row">
@@ -50,6 +56,12 @@
 <script>
 document.addEventListener("DOMContentLoaded",()=>{const y=new URLSearchParams(location.search).get("y");if(y&&/^\d+$/.test(y))document.getElementById("y").value=Number(y).toLocaleString("ko-KR");});
 const RATE={np:0.0475,npMax:6590000,npMin:410000,hi:0.03595,ltc:0.1314,ei:0.009};
+document.querySelectorAll("button[data-salary]").forEach(button => {
+  button.addEventListener("click", () => {
+    document.getElementById("y").value = Number(button.dataset.salary).toLocaleString("ko-KR");
+    calc();
+  });
+});
 function earnDed(g){ // 근로소득공제
   let d; if(g<=5e6)d=g*0.7; else if(g<=15e6)d=3.5e6+(g-5e6)*0.4; else if(g<=45e6)d=7.5e6+(g-15e6)*0.15; else if(g<=1e8)d=12e6+(g-45e6)*0.05; else d=14.75e6+(g-1e8)*0.02;
   return Math.min(d,2e7);

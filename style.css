@@ -20,6 +20,9 @@ header{position:sticky;top:0;z-index:10;background:color-mix(in srgb,var(--bg) 8
 .top{display:flex;align-items:center;justify-content:space-between;height:58px;gap:12px}
 .logo{display:inline-flex;align-items:center;font-weight:800;font-size:18px;color:var(--ink);letter-spacing:-.03em}
 .logo:hover{text-decoration:none}
+.calc-example-buttons{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px}
+.calc-example-buttons button{width:auto;min-height:44px;padding:8px 12px;border:1px solid var(--line);border-radius:10px;background:var(--paper);color:var(--ink)}
+.calc-example-buttons button:hover,.calc-example-buttons button:focus-visible{border-color:var(--accent)}
 .logo::before{content:"=";margin-right:9px;display:inline-grid;place-items:center;width:28px;height:28px;border-radius:8px;background:var(--accent);color:var(--accent-ink);font-size:18px;font-weight:900;line-height:1}
 .logo span{color:var(--accent)}
 nav{display:flex;gap:2px;overflow-x:auto;scrollbar-width:none}
