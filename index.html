@@ -11,22 +11,25 @@
 <meta property="og:title" content="계산모아 생활 계산기 | 연말정산·연봉 실수령액·퇴직금"><meta property="og:description" content="연말정산 환급금, 연봉 실수령액, 주휴수당, 퇴직금, 대출이자, 평수까지. 자주 쓰는 생활 계산기를 한 곳에서 무료로 바로 계산하세요."><meta property="og:url" content="https://gsh4124-cyber.github.io/"><meta property="og:type" content="website"><meta property="og:locale" content="ko_KR"><meta property="og:site_name" content="계산모아"><meta property="og:image" content="https://gsh4124-cyber.github.io/og-image.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebSite", "name": "계산모아", "alternateName": ["계산모아 생활 계산기", "gsh4124-cyber.github.io"], "url": "https://gsh4124-cyber.github.io/", "inLanguage": "ko"}</script>
 <link rel="icon" href="/favicon.ico" sizes="48x48"><link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="/apple-touch-icon.png"><meta name="theme-color" content="#f2f4f6" media="(prefers-color-scheme: light)"><meta name="theme-color" content="#101318" media="(prefers-color-scheme: dark)">
-<link rel="stylesheet" href="style.css?v=15">
-<script src="common.js?v=12"></script>
+<link rel="stylesheet" href="style.css?v=17">
+<script src="common.js?v=13"></script>
 </head>
 <body>
 <header></header>
 <main class="wrap">
   <div class="hero">
-    <span class="eyebrow">무료 · 가입 없음 · 계산은 내 기기에서만</span>
     <h1>계산모아 생활 계산기</h1>
     <p class="lead">연봉 실수령액부터 연말정산, 대출이자, 평수까지. 자주 쓰는 생활 계산기와 2027년 공휴일 달력을 모았어요.</p>
   </div>
-  <div class="search" hidden><input id="q" type="search" placeholder="어떤 계산이 필요하세요? 예: 퇴직금, 월세, 평수" aria-label="계산기 검색" autocomplete="off"></div>
-  <section class="group favorite-calculators" id="favorite-calculators" aria-labelledby="favorites-title" hidden>
-    <h2 id="favorites-title">즐겨찾기</h2>
-    <p class="favorites-empty">계산기에서 ☆ 즐겨찾기를 누르면 여기에 모여요.</p>
-    <div class="grid"></div>
+  <div class="search" hidden><input id="q" type="search" placeholder="계산기 찾기 (예: 퇴직금, 월세, 평수)" aria-label="계산기 검색" autocomplete="off" enterkeyhint="go"></div>
+  <nav class="quick" aria-label="많이 찾는 계산기">
+    <a href="salary.html">연봉 실수령액</a><a href="yearend.html">연말정산</a><a href="severance.html">퇴직금</a><a href="loan.html">대출이자</a><a href="area.html">평수</a><a href="holidays-2027.html">2027 공휴일</a>
+  </nav>
+  <p class="promise">가입 없이 무료예요. 입력한 값은 서버로 보내지 않고 내 기기에서만 계산해요.</p>
+  <section class="mine favorite-calculators" id="favorite-calculators" aria-labelledby="favorites-title" hidden>
+    <h2 id="favorites-title">내 계산기</h2>
+    <div class="mine-list"></div>
+    <p class="mine-note">계산기에서 ☆ 즐겨찾기를 누르면 맨 앞에 고정돼요.</p>
   </section>
   <div id="list">
     <section class="group">
@@ -88,30 +91,15 @@
 <script>
 document.addEventListener("DOMContentLoaded",()=>{
   const list=document.getElementById("list"),q=document.getElementById("q");
-  const aliases = {
-    "salary.html": ["세후 월급", "세후 연봉", "월급 실수령액", "월 실수령액", "월급 얼마"],
-    "vat.html": ["부가가치세", "부가세 포함"],
-    "broker.html": ["복비"],
-    "area.html": ["제곱미터", "m²", "m2", "평수 변환"],
-    "dday.html": ["디데이"],
-    "electric.html": ["전기세", "전기료"]
-  };
-  const normalize = text => text.normalize("NFKC").toLowerCase().replace(/\s+/g, "");
-  const matches = (term, [file, name, description]) => normalize(name + description).includes(term)
-    || (aliases[file] ?? []).some(alias => normalize(alias + " 계산기").includes(term));
   function render(){
-    const search = q.value.normalize("NFKC").toLowerCase();
-    const term = normalize(search);
-    let results = CALCS.filter(calc => matches(term, calc));
-    if (!results.length) {
-      const hasArea = /\d\s*(?:제곱\s*미터|m2(?!\d)|평(?=$|[\s?!.,은는이가을를대형]))/.test(search);
-      const withoutAmount = normalize(search.replace(/\d[\d,.]*\s*(?:만\s*원|천\s*원|원|kwh)/g, ""));
-      results = CALCS.filter(calc => (hasArea && calc[0] === "area.html")
-        || (withoutAmount && withoutAmount !== term && matches(withoutAmount, calc)));
-    }
-    const html=GROUPS.map(([k,name])=>{const items=results.filter(c=>c[3]===k);return items.length?`<section class="group"><h2>${name}</h2><div class="grid">${items.map(tileHTML).join("")}</div></section>`:"";}).join("");
-    list.innerHTML=html||`<p class="empty">찾는 계산기가 없어요. <a href="contact.html">필요한 계산기를 알려 주세요</a>.</p>`;
+    const results = q.value.trim() ? findCalcs(q.value) : CALCS;
+    list.innerHTML = groupedHTML(results) || `<p class="empty">찾는 계산기가 없어요. <a href="contact.html">필요한 계산기를 알려 주세요</a>.</p>`;
   }
+  q.addEventListener("keydown", e => {
+    if (e.key !== "Enter" || e.isComposing || !q.value.trim()) return;
+    const first = list.querySelector(".tile");
+    if (first) location.href = first.getAttribute("href");
+  });
   q.parentElement.hidden=false;
   q.addEventListener("input",render);
   if(q.value)render();

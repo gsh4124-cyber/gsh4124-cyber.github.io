@@ -28,8 +28,57 @@ const CALCS = [
 ];
 const GROUPS = [["money", "돈·세금"], ["home", "집·부동산"], ["date", "날짜·근무"], ["life", "생활"]];
 
-function tileHTML(c) {
-  return `<a class="tile${c[5] ? " new" : ""}" href="${c[0]}" data-q="${(c[1] + c[2]).toLowerCase()}"><span class="sym">${c[4]}</span><span><b>${c[1]}</b><small>${c[2]}</small></span></a>`;
+// 계산기 검색: 홈 검색창과 머리글의 '계산기 찾기'가 같은 규칙을 쓴다.
+const CALC_ALIASES = {
+  "salary.html": ["세후 월급", "세후 연봉", "월급 실수령액", "월 실수령액", "월급 얼마"],
+  "vat.html": ["부가가치세", "부가세 포함"],
+  "broker.html": ["복비"],
+  "rent.html": ["전세", "월세 전환", "보증금 전환"],
+  "area.html": ["제곱미터", "m²", "m2", "평수 변환"],
+  "dday.html": ["디데이"],
+  "electric.html": ["전기세", "전기료"]
+};
+const normalizeQuery = text => text.normalize("NFKC").toLowerCase().replace(/\s+/g, "");
+function findCalcs(query) {
+  const search = query.normalize("NFKC").toLowerCase();
+  const term = normalizeQuery(search);
+  const matches = (t, [file, name, description]) => normalizeQuery(name + description).includes(t)
+    || (CALC_ALIASES[file] ?? []).some(alias => normalizeQuery(alias + " 계산기").includes(t));
+  let results = CALCS.filter(calc => matches(term, calc));
+  if (!results.length) {
+    const hasArea = /\d\s*(?:제곱\s*미터|m2(?!\d)|평(?=$|[\s?!.,은는이가을를대형]))/.test(search);
+    const withoutAmount = normalizeQuery(search.replace(/\d[\d,.]*\s*(?:만\s*원|천\s*원|원|kwh)/g, ""));
+    results = CALCS.filter(calc => (hasArea && calc[0] === "area.html")
+      || (withoutAmount && withoutAmount !== term && matches(withoutAmount, calc)));
+  }
+  return results;
+}
+function groupedHTML(results, current) {
+  return GROUPS.map(([k, name]) => {
+    const items = results.filter(c => c[3] === k);
+    return items.length ? `<section class="group"><h2>${name}</h2><div class="grid">${items.map(c => tileHTML(c, current)).join("")}</div></section>` : "";
+  }).join("");
+}
+// 연봉 3,000만 같은 예시 페이지도 원래 계산기(salary.html)에 속한다.
+const PARENT = { "holidays-2026.html": "holidays-2027.html", "card-deduction-table.html": "yearend.html", "minimum-wage-2027.html": "hourly.html" };
+function calcFor(file) {
+  return CALCS.find(c => c[0] === file) || CALCS.find(c => c[0] === PARENT[file]) || CALCS.find(c => c[0] === file.replace(/-[^.]*\.html$/, ".html"));
+}
+// 최근 쓴 계산기: 파일 이름만 이 기기에 저장한다. 입력값은 저장하지 않는다.
+const RECENT_KEY = "calculatormoa.recent";
+function readList(key) {
+  try {
+    const files = JSON.parse(localStorage.getItem(key) || "[]");
+    if (Array.isArray(files)) return [...new Set(files)].filter(file => CALCS.some(calc => calc[0] === file));
+  } catch {}
+  return [];
+}
+function rememberRecent(file) {
+  try { localStorage.setItem(RECENT_KEY, JSON.stringify([file, ...readList(RECENT_KEY).filter(f => f !== file)].slice(0, 8))); } catch {}
+}
+
+function tileHTML(c, current) {
+  return `<a class="tile${c[5] ? " new" : ""}" href="${c[0]}"${c[0] === current ? ' aria-current="page"' : ""}><span class="sym">${c[4]}</span><span><b>${c[1]}</b><small>${c[2]}</small></span></a>`;
 }
 
 const FAVORITES_KEY = "calculatormoa.favorites";
@@ -39,15 +88,7 @@ function setupFavorites(here) {
   const intro = current && (document.querySelector("main .lead") || document.querySelector("main h1"));
   if (!favorites && !intro) return;
 
-  function readFavorites() {
-    try {
-      const files = JSON.parse(localStorage.getItem(FAVORITES_KEY) || "[]");
-      if (Array.isArray(files)) {
-        return [...new Set(files)].filter(file => CALCS.some(calc => calc[0] === file));
-      }
-    } catch {}
-    return [];
-  }
+  const readFavorites = () => readList(FAVORITES_KEY);
 
   let toggle;
   if (intro) {
@@ -85,11 +126,12 @@ function setupFavorites(here) {
       toggle.textContent = saved ? "★ 즐겨찾기" : "☆ 즐겨찾기";
     }
     if (favorites) {
-      favorites.querySelector(".grid").innerHTML = files.map(file =>
-        tileHTML(CALCS.find(calc => calc[0] === file))
-      ).join("");
-      favorites.querySelector(".favorites-empty").hidden = files.length > 0;
-      favorites.hidden = false;
+      const recent = readList(RECENT_KEY).filter(file => !files.includes(file));
+      const chip = (file, fav) => { const c = CALCS.find(calc => calc[0] === file);
+        return `<a href="${c[0]}"${fav ? ' data-fav=""' : ""}><span class="sym">${c[4]}</span>${c[1].replace(/ 계산기$/, "")}${fav ? '<span class="sr">, 즐겨찾기</span>' : ""}</a>`; };
+      favorites.querySelector(".mine-list").innerHTML = [...files.map(f => chip(f, true)), ...recent.map(f => chip(f, false))].join("");
+      favorites.querySelector(".mine-note").hidden = files.length > 0;
+      favorites.hidden = !files.length && !recent.length;
     }
   }
 
@@ -104,17 +146,36 @@ document.addEventListener("DOMContentLoaded", () => {
   const here = location.pathname.split("/").pop() || "index.html";
   setupFavorites(here);
   const h = document.querySelector("header");
-  if (h) h.innerHTML = `<div class="wrap top"><a class="logo" href="./">${SITE}</a>
-    <nav aria-label="자주 쓰는 계산기">${CALCS.slice(0, 5).map(c => `<a href="${c[0]}"${c[0] === here ? ' aria-current="page" style="color:var(--ink)"' : ""}>${c[1].replace(" 계산기", "")}</a>`).join("")}</nav></div>`;
+  if (h) {
+    h.innerHTML = `<div class="wrap top"><a class="logo" href="./">${SITE}</a>
+    <nav aria-label="자주 쓰는 계산기">${CALCS.slice(0, 4).map(c => `<a href="${c[0]}"${c[0] === here ? ' aria-current="page"' : ""}>${c[1].replace(" 계산기", "")}</a>`).join("")}</nav>
+    <button type="button" class="finder-open" aria-haspopup="dialog"><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="7" cy="7" r="5" fill="none" stroke="currentColor" stroke-width="2"/><path d="m11 11 3.5 3.5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>계산기 찾기<kbd aria-hidden="true">/</kbd></button></div>`;
+    setupFinder(h.querySelector(".finder-open"), here);
+  }
+  const mine = calcFor(here);
+  if (mine) {
+    rememberRecent(mine[0]);
+    const h1 = document.querySelector("main h1");
+    if (h1 && !document.querySelector(".crumbs")) {
+      const crumbs = document.createElement("nav");
+      crumbs.className = "crumbs";
+      crumbs.setAttribute("aria-label", "현재 위치");
+      const group = GROUPS.find(g => g[0] === mine[3])[1];
+      crumbs.innerHTML = mine[0] === here ? `<a href="./">계산모아</a><span>${group}</span>`
+        : `<a href="./">계산모아</a><span><a href="${mine[0]}">${mine[1]}</a></span>`;
+      h1.before(crumbs);
+    }
+  }
+  setupPeek();
   const f = document.querySelector("footer");
   if (f) f.innerHTML = `<a href="about.html">서비스 소개</a> · <a href="privacy.html">개인정보처리방침</a> · <a href="contact.html">문의</a><br><a href="https://random-ppobgi.pages.dev/">랜덤뽑기</a> · <a href="https://pc-checkup.pages.dev/">PC·휴대폰 점검</a><br>계산 결과는 참고용이며 실제 금액은 금융기관·법령 기준에 따라 달라질 수 있습니다.<br>© ${new Date().getFullYear()} 계산모아`;
   const more = document.querySelector("#more");
   if (more) {
-    const me = CALCS.find(c => c[0] === here);
+    const me = calcFor(here);
     const same = CALCS.filter(c => c[0] !== here && me && c[3] === me[3]);
     const rest = CALCS.filter(c => c[0] !== here && !same.includes(c));
-    more.innerHTML = `<h2 style="margin:0 0 12px">다른 계산기</h2><div class="grid">${[...same, ...rest].slice(0, 8).map(tileHTML).join("")}</div>
-      <p style="margin:12px 0 0;font-size:14px"><a href="./">계산기 ${CALCS.length}개 전체 보기 →</a></p>`;
+    more.innerHTML = `<h2>${me ? "함께 쓰는 계산기" : "다른 계산기"}</h2><div class="grid">${[...same, ...rest].slice(0, 6).map(c => tileHTML(c)).join("")}</div>
+      <p style="font-size:14px"><a href="./">계산기 ${CALCS.length}개 전체 보기</a></p>`;
   }
   // 정상 금액만 쉼표를 넣고, 잘못된 입력은 검증할 수 있게 그대로 둔다.
   document.querySelectorAll("input.money").forEach(el => {
@@ -133,6 +194,78 @@ document.addEventListener("DOMContentLoaded", () => {
     });
   });
 });
+
+// 머리글의 '계산기 찾기': 어느 페이지에서든 다른 계산기로 두 번 만에 간다.
+function setupFinder(opener, here) {
+  const dialog = document.createElement("dialog");
+  dialog.className = "finder";
+  dialog.setAttribute("aria-label", "계산기 찾기");
+  dialog.innerHTML = `<div class="finder-bar"><input type="search" placeholder="예: 퇴직금, 월세, 84㎡" aria-label="계산기 이름으로 찾기" autocomplete="off" enterkeyhint="go"><button type="button" class="finder-close">닫기</button></div><div class="finder-body"></div>`;
+  document.body.append(dialog);
+  const input = dialog.querySelector("input"), body = dialog.querySelector(".finder-body");
+  const render = () => {
+    const q = input.value.trim();
+    if (q) {
+      const found = findCalcs(q);
+      body.innerHTML = found.length ? groupedHTML(found, here)
+        : `<p class="empty">'${q.replace(/[&<>"]/g, "")}'에 맞는 계산기가 없어요. <a href="contact.html">필요한 계산기를 알려 주세요</a>.</p>`;
+      return;
+    }
+    const recent = readList(RECENT_KEY).filter(f => f !== here).slice(0, 4).map(f => CALCS.find(c => c[0] === f));
+    body.innerHTML = (recent.length ? `<section class="group"><h2>최근 쓴 계산기</h2><div class="grid">${recent.map(c => tileHTML(c)).join("")}</div></section>` : "")
+      + groupedHTML(CALCS, here);
+  };
+  const open = () => { input.value = ""; render(); dialog.showModal(); input.focus(); };
+  opener.addEventListener("click", open);
+  dialog.querySelector(".finder-close").addEventListener("click", () => dialog.close());
+  dialog.addEventListener("click", e => { if (e.target === dialog) dialog.close(); });
+  input.addEventListener("input", render);
+  input.addEventListener("keydown", e => {
+    if (e.key !== "Enter" || e.isComposing) return;
+    const first = body.querySelector(".tile");
+    if (first) { e.preventDefault(); location.href = first.getAttribute("href"); }
+  });
+  document.addEventListener("keydown", e => {
+    if (e.key !== "/" || dialog.open || e.ctrlKey || e.metaKey || e.altKey) return;
+    if (e.target.closest("input, textarea, select, [contenteditable]")) return;
+    e.preventDefault(); open();
+  });
+}
+
+// 결과가 화면 아래에 가려져 있으면 머리글 아래에 결과 한 줄을 띄운다.
+function setupPeek() {
+  const out = document.getElementById("out");
+  if (!out || !out.classList.contains("result")) return;
+  const peek = document.createElement("div");
+  peek.className = "peek";
+  peek.setAttribute("aria-hidden", "true");
+  peek.innerHTML = `<b></b><button type="button" class="peek-go" tabindex="-1">결과 보기</button>`;
+  document.body.append(peek);
+  const text = peek.querySelector("b");
+  peek.querySelector("button").addEventListener("click", () => {
+    out.scrollIntoView({ behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth", block: "start" });
+  });
+  // 처음 열었을 때 채워진 예시 결과로는 띄우지 않는다. 직접 값을 바꾼 뒤부터 보인다.
+  let raf = 0, engaged = false;
+  const engage = e => { if (e.target.closest("main") && !e.target.closest("#out")) { engaged = true; schedule(); } };
+  document.addEventListener("input", engage);
+  document.addEventListener("change", engage);
+  document.addEventListener("click", e => { if (e.target.closest("main button")) engage(e); });
+  const update = () => {
+    raf = 0;
+    const big = engaged && out.dataset.state === "ready" && out.querySelector(".big");
+    const below = out.getBoundingClientRect().top > innerHeight - 40;
+    const title = document.querySelector("main h1");
+    const titleGone = !title || title.getBoundingClientRect().bottom < 70;
+    const on = Boolean(big) && below && titleGone;
+    if (on) text.textContent = big.textContent.trim();
+    peek.classList.toggle("on", on);
+  };
+  const schedule = () => { if (!raf) raf = requestAnimationFrame(update); };
+  addEventListener("scroll", schedule, { passive: true });
+  addEventListener("resize", schedule);
+  new MutationObserver(schedule).observe(out, { childList: true, subtree: true, characterData: true, attributes: true });
+}
 
 const MONEY_AMOUNT = /^(?:\d+|\d{1,3}(?:,\d{3})+)$/;
 const num = id => {
