@@ -19,7 +19,8 @@
 <header></header>
 <main class="wrap">
   <h1>평수 계산기</h1>
-  <p class="lead">84㎡는 약 25.41평이에요. 제곱미터나 평에 값을 입력하면 바로 변환돼요.</p>
+  <p class="lead">59㎡는 약 17.85평, 84㎡는 약 25.41평이에요. 제곱미터나 평을 입력하면 바로 변환돼요.</p>
+  <p><a href="#area-table">자주 찾는 면적 환산표</a> · <a href="#area-compare">아파트 전용·공급 평수 비교</a></p>
   <div class="card">
     <div class="calc-example-buttons" role="group" aria-label="면적 예시">
       <button type="button" data-meters="59">59㎡ 예시</button>
@@ -38,8 +39,21 @@
     <div class="result show" id="out" role="status"></div>
   </div>
     <section class="card article">
-    <h2>자주 찾는 면적</h2>
-    <div class="tablewrap"><table id="tbl"><tr><th>㎡</th><th>평</th></tr></table></div>
+    <h2 id="area-table">59㎡·74㎡·84㎡는 몇 평인가요?</h2>
+    <p>공고에 적힌 면적에 0.3025를 곱한 값이에요. 전용면적끼리, 공급면적끼리 같은 기준으로 비교하세요.</p>
+    <div class="tbl"><table id="tbl" aria-labelledby="area-table">
+      <thead><tr><th scope="col">제곱미터 (㎡)</th><th scope="col">평수 (약)</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">33㎡</th><td>9.98평</td></tr>
+        <tr><th scope="row">49㎡</th><td>14.82평</td></tr>
+        <tr><th scope="row">59㎡</th><td>17.85평</td></tr>
+        <tr><th scope="row">74㎡</th><td>22.39평</td></tr>
+        <tr><th scope="row">84㎡</th><td>25.41평</td></tr>
+        <tr><th scope="row">99㎡</th><td>29.95평</td></tr>
+        <tr><th scope="row">114㎡</th><td>34.49평</td></tr>
+        <tr><th scope="row">135㎡</th><td>40.84평</td></tr>
+      </tbody>
+    </table></div>
     <h2>1평은 몇 ㎡?</h2>
     <p>1평은 약 3.3058㎡이고, 1㎡는 약 0.3025평이에요. 평 = ㎡ × 0.3025로 계산하면 돼요.</p>
     <h2 id="area-compare">84㎡는 몇 평? 전용면적과 공급면적 비교</h2>
@@ -124,9 +138,10 @@ document.getElementById("notice-area-example").addEventListener("click", event =
   supplyArea.value = event.currentTarget.dataset.supplyArea;
   compareApartmentAreas();
 });
-document.addEventListener("DOMContentLoaded",()=>{convertArea(document.getElementById("m2"), true);
+document.addEventListener("DOMContentLoaded", () => {
+  convertArea(document.getElementById("m2"), true);
   compareApartmentAreas();
-  document.getElementById("tbl").innerHTML+=[33,49,59,74,84,99,114,135].map(m=>`<tr><td>${m}㎡</td><td>${f(m/K)}평</td></tr>`).join("");});
+});
 </script>
 </body>
 </html>
