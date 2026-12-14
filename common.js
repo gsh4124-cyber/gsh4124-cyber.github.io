@@ -168,7 +168,7 @@ document.addEventListener("DOMContentLoaded", () => {
   }
   setupPeek();
   const f = document.querySelector("footer");
-  if (f) f.innerHTML = `<a href="about.html">서비스 소개</a> · <a href="privacy.html">개인정보처리방침</a> · <a href="contact.html">문의</a><br><a href="https://random-ppobgi.pages.dev/">랜덤뽑기</a> · <a href="https://pc-checkup.pages.dev/">PC·휴대폰 점검</a><br>계산 결과는 참고용이며 실제 금액은 금융기관·법령 기준에 따라 달라질 수 있습니다.<br>© ${new Date().getFullYear()} 계산모아`;
+  if (f) f.innerHTML = `<a href="about.html">서비스 소개</a> · <a href="privacy.html">개인정보처리방침</a> · <a href="contact.html">문의</a><br><a href="https://random-ppobgi.pages.dev/">랜덤뽑기</a> · <a href="https://pc-checkup.pages.dev/">PC·휴대폰 점검</a> · <a href="https://dream-studio-review.pages.dev/">DREAM STUDIO</a><br>계산 결과는 참고용이며 실제 금액은 금융기관·법령 기준에 따라 달라질 수 있습니다.<br>© ${new Date().getFullYear()} 계산모아`;
   const more = document.querySelector("#more");
   if (more) {
     const me = calcFor(here);
