@@ -9,11 +9,18 @@
 <link rel="canonical" href="https://gsh4124-cyber.github.io/salary.html">
 <meta property="og:title" content="연봉 실수령액 계산기 2027 - 4대보험·소득세 공제 후 월급 | 계산모아"><meta property="og:description" content="2027년 4대보험 요율(국민연금 5%, 건강보험 3.595%, 장기요양 13.90%)을 반영해 연봉별 월 실수령액과 공제 내역을 바로 계산해 드려요."><meta property="og:url" content="https://gsh4124-cyber.github.io/salary.html"><meta property="og:type" content="website"><meta property="og:locale" content="ko_KR"><meta property="og:site_name" content="계산모아"><meta property="og:image" content="https://gsh4124-cyber.github.io/og-image.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "연봉 실수령액 계산기", "url": "https://gsh4124-cyber.github.io/salary.html", "applicationCategory": "FinanceApplication", "operatingSystem": "Any", "inLanguage": "ko", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "KRW"}}</script>
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "계산 결과와 실제 급여명세서가 조금 다른 이유는 뭔가요?", "acceptedAnswer": {"@type": "Answer", "text": "회사는 국세청 간이세액표와 직원이 신고한 부양가족 수로 매달 소득세를 떼요. 이 계산은 1년 세금을 12로 나눈 추정치라 몇천 원에서 몇만 원 차이가 날 수 있고, 그 차이는 연말정산에서 정산돼요."}}, {"@type": "Question", "name": "식대는 얼마까지 세금이 없나요?", "acceptedAnswer": {"@type": "Answer", "text": "회사가 지급하는 식대는 월 20만 원까지 비과세예요. 비과세액이 많을수록 4대보험료와 소득세가 줄어 실수령액이 늘어요."}}, {"@type": "Question", "name": "연봉에 퇴직금이 포함돼 있으면 어떻게 넣나요?", "acceptedAnswer": {"@type": "Answer", "text": "퇴직금 포함 연봉은 13개월로 나눠 받는 구조예요. 연봉 × 12 ÷ 13을 퇴직금 제외 연봉으로 넣으면 실제 월급에 가깝게 계산돼요."}}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "계산 결과와 실제 급여명세서가 조금 다른 이유는 뭔가요?", "acceptedAnswer": {"@type": "Answer", "text": "회사는 국세청 간이세액표와 직원이 신고한 부양가족 수로 매달 소득세를 떼요. 이 계산은 1년 세금을 12로 나눈 추정치라 몇천 원에서 몇만 원 차이가 날 수 있고, 그 차이는 연말정산에서 정산돼요."}}, {"@type": "Question", "name": "식대는 얼마까지 세금이 없나요?", "acceptedAnswer": {"@type": "Answer", "text": "회사가 지급하는 식대는 월 20만 원까지 비과세예요. 비과세액이 많을수록 4대보험료와 소득세가 줄어 실수령액이 늘어요."}}, {"@type": "Question", "name": "연봉에 퇴직금이 포함돼 있으면 어떻게 넣나요?", "acceptedAnswer": {"@type": "Answer", "text": "계약서에서 퇴직금을 제외한 연간 급여액을 확인해 입력하세요. 12개월 급여와 그 한 달치가 별도로 합산된 경우에만 총액에 12/13을 곱한 값이 맞습니다."}}]}</script>
 <link rel="icon" href="/favicon.ico" sizes="48x48"><link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="/apple-touch-icon.png"><meta name="theme-color" content="#f2f4f6" media="(prefers-color-scheme: light)"><meta name="theme-color" content="#101318" media="(prefers-color-scheme: dark)">
 <link rel="stylesheet" href="style.css?v=17">
 <script src="common.js?v=14"></script>
-<script src="rec.js?v=2" defer></script>
+<script src="rec.js?v=3" defer></script>
+<style>
+#compare {scroll-margin-top:90px; margin-block:16px}
+#compare-pay {margin:0;background:transparent;color:inherit;border:1px solid currentColor;font-size:15px}
+#offer-options {padding:8px 0}
+#out .pay-change {border-top:1px dashed currentColor;margin-top:18px;padding-top:12px;overflow-wrap:anywhere}
+#out .pay-change strong {display:block;font-size:1.12em;margin-bottom:10px}
+</style>
 </head>
 <body data-live="1">
 <header></header>
@@ -33,10 +40,26 @@
       <div><label for="nt">월 비과세액 (원, 식대 등)</label><input id="nt" class="money" value="200,000"></div>
       <div><label for="f">부양가족 수 (본인 포함)</label><input id="f" type="number" min="1" value="1"></div>
     </div>
+    <div id="compare">
+      <button type="button" id="compare-pay" aria-expanded="false" aria-controls="offer-options">＋ 이직 전후 비교하기</button>
+      <div id="offer-options" hidden>
+        <p class="hint">위 연봉은 현재 직장, 아래 연봉은 새 직장입니다. 월 비과세액과 부양가족 수는 두 곳에 동일하게 적용합니다.</p>
+        <label for="offer">새 직장 연봉 (원, 퇴직금 제외)</label>
+        <input class="money" id="offer" value="45,000,000">
+        <div class="row">
+          <div><label for="commute-a">현재 월 교통비 (원)</label><input id="commute-a" class="money" value="0"></div>
+          <div><label for="commute-b">새 월 교통비 (원)</label><input id="commute-b" class="money" value="0"></div>
+        </div>
+        <p class="hint">정기권 또는 하루 왕복 비용 × 월 출근 일수를 입력하세요. 교통비를 비우면 0원으로 계산해요.</p>
+      </div>
+    </div>
     <button onclick="calc()">계산하기</button>
     <div class="result" id="out"></div>
   </div>
     <section class="card article">
+    <h2>연봉이 오르면 매달 얼마가 더 남을까요?</h2>
+    <p>월 실수령액이 18만 원 늘어도 출근이 주 2일에서 5일로 바뀐다면 교통비 차이가 생겨요. 한 달을 4주로 잡고 왕복 6,000원이 든다면 출근 12일이 늘어 72,000원을 더 씁니다. 매달 남는 차액은 108,000원이에요.</p>
+    <p>두 직장의 월 실수령액에서 각각 교통비를 뺀 다음 새 직장 금액에서 현재 금액을 뺍니다. 연간 차액은 월 차액이 12개월 동안 같다고 가정해요. 성과급이나 식비, 통근 시간의 가치는 따로 비교하세요.</p>
     <h2>2027년 근로자 부담 4대보험 요율</h2>
     <ul>
       <li>국민연금 5% (2027년 1월부터 9.5%→10%로 인상, 근로자 절반 부담). 기준소득월액 상한 659만 원, 하한 41만 원 (2026년 7월~2027년 6월)</li>
@@ -47,8 +70,8 @@
     <p><a href="salary-table.html">연봉 2천만~1억 실수령액 표 보기 →</a></p>
     <h2>소득세는 어떻게 계산하나요?</h2>
     <p>연간 급여에서 근로소득공제, 인적공제, 보험료 공제를 빼서 과세표준을 구하고, 기본세율(6~45%)을 적용한 뒤 근로소득세액공제와 표준세액공제를 빼서 계산해요. 지방소득세는 소득세의 10%예요.</p>
-    <p>회사가 매달 떼는 소득세는 국세청 간이세액표를 따르기 때문에 이 계산과 조금 다를 수 있어요. 그 차이는 연말정산에서 정산돼요. 자녀세액공제, 의료비·교육비 공제 같은 개인별 공제는 반영하지 않았어요.</p>
-      <h2>자주 묻는 질문</h2><h3 style="font-size:15px;margin:16px 0 4px">계산 결과와 실제 급여명세서가 조금 다른 이유는 뭔가요?</h3><p>회사는 국세청 간이세액표와 직원이 신고한 부양가족 수로 매달 소득세를 떼요. 이 계산은 1년 세금을 12로 나눈 추정치라 몇천 원에서 몇만 원 차이가 날 수 있고, 그 차이는 연말정산에서 정산돼요.</p><h3 style="font-size:15px;margin:16px 0 4px">식대는 얼마까지 세금이 없나요?</h3><p>회사가 지급하는 식대는 월 20만 원까지 비과세예요. 비과세액이 많을수록 4대보험료와 소득세가 줄어 실수령액이 늘어요.</p><h3 style="font-size:15px;margin:16px 0 4px">연봉에 퇴직금이 포함돼 있으면 어떻게 넣나요?</h3><p>퇴직금 포함 연봉은 13개월로 나눠 받는 구조예요. 연봉 × 12 ÷ 13을 퇴직금 제외 연봉으로 넣으면 실제 월급에 가깝게 계산돼요.</p>
+    <p>급여명세서의 원천징수액은 <a href="https://www.nts.go.kr/nts/cm/cntntsView.do?cntntsId=7862&amp;mi=6426">국세청 근로소득 간이세액표와 원천징수 안내</a>를 참고하세요. 여기서는 연간 세액을 월평균으로 환산하므로 실제 입금액과 다를 수 있어요. 그 차이는 연말정산에서 정산돼요. 자녀세액공제, 의료비·교육비 공제 같은 개인별 공제는 반영하지 않았어요.</p>
+      <h2>자주 묻는 질문</h2><h3 style="font-size:15px;margin:16px 0 4px">계산 결과와 실제 급여명세서가 조금 다른 이유는 뭔가요?</h3><p>회사는 국세청 간이세액표와 직원이 신고한 부양가족 수로 매달 소득세를 떼요. 이 계산은 1년 세금을 12로 나눈 추정치라 몇천 원에서 몇만 원 차이가 날 수 있고, 그 차이는 연말정산에서 정산돼요.</p><h3 style="font-size:15px;margin:16px 0 4px">식대는 얼마까지 세금이 없나요?</h3><p>회사가 지급하는 식대는 월 20만 원까지 비과세예요. 비과세액이 많을수록 4대보험료와 소득세가 줄어 실수령액이 늘어요.</p><h3 style="font-size:15px;margin:16px 0 4px">연봉에 퇴직금이 포함돼 있으면 어떻게 넣나요?</h3><p>계약서에서 퇴직금을 제외한 연간 급여액을 확인해 입력하세요. 12개월 급여와 그 한 달치가 별도로 합산된 경우에만 총액에 12/13을 곱한 값이 맞습니다.</p>
   </section>
   <section class="card" id="more"></section>
 </main>
@@ -75,11 +98,21 @@ function earnCredit(tax,g){
   let lim; if(g<=33e6)lim=740000; else if(g<=70e6)lim=Math.max(660000,740000-(g-33e6)*0.008); else if(g<=120e6)lim=Math.max(500000,660000-(g-70e6)/2); else lim=Math.max(200000,500000-(g-120e6)/2);
   return Math.min(c,lim);
 }
-function calc(){
-  const Y=num("y"), NT=num("nt"), F=Math.max(1,Math.round(num("f")));
-  if(!Y){alert("연봉을 입력해 주세요.");return;}
+const options = document.getElementById("offer-options");
+const compareButton = document.getElementById("compare-pay");
+function setComparison(open) {
+  options.hidden = !open;
+  compareButton.setAttribute("aria-expanded",String(open));
+  compareButton.textContent = open ? "－ 이직 비교 닫기" : "＋ 이직 전후 비교하기";
+}
+setComparison(location.hash === "#compare");
+compareButton.addEventListener("click", () => {
+  setComparison(options.hidden);
+  document.getElementById("y").dispatchEvent(new Event("input"));
+});
+
+function estimatePay(Y, NT, F){
   const month = Y / 12;
-  if (NT > month) { alert("월 비과세액은 월 세전 급여를 넘을 수 없어요."); return; }
   const taxable = month - NT;
   const np=Math.floor(Math.min(Math.max(taxable,RATE.npMin),RATE.npMax)*RATE.np/10)*10;
   const hi=Math.floor(taxable*RATE.hi/10)*10;
@@ -91,7 +124,30 @@ function calc(){
   const it=Math.max(t-earnCredit(t,g)-130000,0)/12;
   const itM=Math.floor(it/10)*10, lt=Math.floor(itM*0.1/10)*10;
   const ded=np+hi+ltc+ei+itM+lt;
-  show("out",`<div class="big">월 실수령액 ${won(month-ded)}</div>
+  return {month,np,hi,ltc,ei,itM,lt,ded,net:Math.round(month-ded)};
+}
+function calc(){
+  const Y=num("y"), NT=num("nt"), F=Math.max(1,Math.round(num("f")));
+  if(!Y){alert("연봉을 입력해 주세요.");return;}
+  if(NT>Y/12){alert("월 비과세액은 월 세전 급여를 넘을 수 없어요.");return;}
+  const {month,np,hi,ltc,ei,itM,lt,ded,net}=estimatePay(Y,NT,F);
+  let comparison="";
+  if(!options.hidden){
+    const offer=num("offer"), currentCost=num("commute-a"), newCost=num("commute-b");
+    if(!offer || NT>offer/12){alert("새 직장 연봉과 월 비과세액을 확인해 주세요.");return;}
+    const next=estimatePay(offer,NT,F).net;
+    const delta=(next-newCost)-(net-currentCost);
+    if(!Number.isSafeInteger(delta*12)){alert("비교할 금액의 범위를 확인해 주세요.");return;}
+    const diff=x=>x>0?"+"+won(x):won(x);
+    const summary=delta===0?"교통비를 빼면 매달 같은 금액이 남아요":
+      "새 직장에서 월 "+won(Math.abs(delta))+(delta>0?" 더 남아요":" 적게 남아요");
+    comparison='<div class="pay-change"><strong>'+summary+'</strong>'
+      +kv("새 월 실수령액",won(next))+kv("실수령액 차이",diff(next-net))
+      +kv("교통비 증감",diff(newCost-currentCost))
+      +kv("현재 교통비 제외 후",won(net-currentCost))+kv("이직 후 교통비 제외",won(next-newCost))
+      +kv("연간 차이",diff(delta*12))+'</div>';
+  }
+  show("out",'<div class="big">'+(options.hidden?"":"현재 ")+"월 실수령액 "+won(net)+"</div>"+comparison+`
    ${kv("월 급여(세전)",won(month))}${kv("국민연금",won(np))}${kv("건강보험",won(hi))}${kv("장기요양보험",won(ltc))}${kv("고용보험",won(ei))}
    ${kv("소득세(추정)",won(itM))}${kv("지방소득세",won(lt))}${kv("공제 합계",won(ded))}${kv("연 실수령액",won((month-ded)*12))}`);
 }

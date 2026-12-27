@@ -27,6 +27,9 @@
   </div>
     <section class="card article">
     <h2>중복 할인은 더하지 않고 곱해요</h2><p>30% 할인에 추가 10% 할인이면 40% 할인이 아니라, 0.7 × 0.9 = 0.63이 되어 실제로는 37% 할인이에요. 쿠폰을 여러 장 쓸 때 헷갈리기 쉬워요.</p>
+    <h2>쿠폰을 쓸 때와 실제 판매가 비교하기</h2>
+    <p>정가 59,000원에서 30%를 빼면 41,300원입니다. 여기에 10%를 더 할인하면 37,170원이에요. 다른 판매처가 39,900원이라면 쿠폰 쪽이 2,730원 저렴합니다. 단, 쿠폰 쪽에만 배송비 3,000원이 붙으면 결제 금액은 40,170원으로 오히려 270원 비싸져요.</p>
+    <p>실제 판매가는 할인율 두 칸과 별도로 비교합니다. 쿠폰의 최대 할인액과 배송비는 포함하지 않아요. 할인은 순서대로 곱한 뒤 최종 가격에서 원 단위로 반올림합니다.</p>
     <h2>자주 묻는 질문</h2><h3 style="font-size:15px;margin:16px 0 4px">할인율은 어떻게 역산하나요?</h3><p>(정가 − 판매가) ÷ 정가 × 100이에요. 판매가 칸에 금액을 넣으면 자동으로 계산돼요.</p><h3 style="font-size:15px;margin:16px 0 4px">원 단위는 어떻게 처리하나요?</h3><p>계산 결과를 원 단위로 반올림해 보여 드려요. 실제 결제 금액은 판매처 규칙에 따라 10원 단위로 버리기도 해요.</p>
   </section>
   <section class="card" id="more"></section>
@@ -53,10 +56,23 @@ if (location.hash === "#continued") {
   }
 }
 
-function calc(){const o=num("o");if(!o){alert("정가를 입력해 주세요.");return;}const r1=Number(document.getElementById("r1").value)||0,r2=Number(document.getElementById("r2").value)||0,s=num("s");
-let h="";const p1=o*(1-r1/100),p2=p1*(1-r2/100);h+=`<div class="big">${won(r2?p2:p1)}</div>`+kv(`${r1}% 할인가`,won(p1))+kv("할인 금액",won(o-p1));
-if(r2)h+=kv(`추가 ${r2}% 후 최종가`,won(p2))+kv("실제 총 할인율",((1-p2/o)*100).toFixed(1)+"%");
-if(s)h+=kv(`${won(s)}은 정가의`,((1-s/o)*100).toFixed(1)+"% 할인");show("out",h);}
+function calc(){
+  const original=num("o"), first=num("r1"), extra=num("r2");
+  if(!original){alert("정가를 입력해 주세요.");return;}
+  const step=original*(1-first/100);
+  const final=Math.round(step*(1-extra/100));
+  const rate=price=>((1-price/original)*100).toFixed(1)+"%";
+  const actual=document.getElementById("s").value.trim()!=="" ? num("s") : null;
+  let html='<div class="big">'+(actual===null?'할인 적용가 '+won(final):'실제 판매가 '+won(actual))+'</div>';
+  if(actual!==null){
+    const delta=actual-final;
+    html+=kv(actual>original?"정가 대비 인상률":"정가 대비 할인율",actual>original?((actual/original-1)*100).toFixed(1)+"%":rate(actual));
+    html+=kv("계산한 할인가와 비교",delta===0?"같아요":won(Math.abs(delta))+(delta>0?" 비싸요":" 저렴해요"));
+  }
+  html+=kv("1차 할인 후",won(step))+kv("추가 할인액",won(Math.round(step)-final))
+    +kv("할인 적용가",won(final))+kv("총 할인액",won(original-final))+kv("총 할인율",rate(final));
+  show("out",html);
+}
 </script>
 </body>
 </html>

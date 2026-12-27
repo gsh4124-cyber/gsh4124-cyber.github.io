@@ -32,8 +32,10 @@
     const s = SETS[key], box = document.createElement("section");
     box.className = "card rec";
     box.innerHTML = `<h2>${esc(s.title)}</h2><div class="rec-grid">${s.items.map(([tag, name, note, url]) =>
-      `<a class="rec-item" href="${esc(url)}" target="_blank" rel="sponsored noopener" referrerpolicy="unsafe-url"><small>${esc(tag)}</small><b>${esc(name)}</b><span>${esc(note)}</span><em>쿠팡에서 보기 →</em></a>`).join("")}</div><p class="rec-note">${DISCLOSURE} 가격·배송 조건은 쿠팡에서 확인하세요.</p>`;
-    card.after(box);
+      `<a class="rec-item" href="${esc(url)}" target="_blank" rel="sponsored noopener" referrerpolicy="no-referrer"><small>${esc(tag)}</small><b>${esc(name)}</b><span>${esc(note)}</span><em>쿠팡에서 보기 →</em></a>`).join("")}</div><p class="rec-note">${DISCLOSURE} 가격·배송 조건은 쿠팡에서 확인하세요.</p>`;
+    const end = document.querySelector("main > #more");
+    if (end) end.before(box);
+    else card.parentElement.append(box);
   };
   document.readyState === "loading" ? document.addEventListener("DOMContentLoaded", put) : put();
 })();
