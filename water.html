@@ -4,24 +4,24 @@
 <meta charset="utf-8">
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4925434492393378" crossorigin="anonymous"></script>
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>수도요금 계산기 - 서울·부산 상하수도와 물이용부담금 | 계산모아</title>
-<meta name="description" content="가정용 계량기 한 대, 한 가구의 월 수도요금을 추정해요. 기본요금과 상수도·하수도·물이용부담금을 따로 볼 수 있어요.">
+<title>수도요금 계산기 | 서울·부산 상하수도 요금과 두 달 검침 - 계산모아</title>
+<meta name="description" content="서울과 부산의 가정용 수도요금을 계산하세요. 두 달치 검침량을 월평균으로 바꾸고 상수도·하수도와 물이용부담금을 구분해 보세요.">
 <link rel="canonical" href="https://gsh4124-cyber.github.io/water.html">
 <meta property="og:site_name" content="계산모아"><meta property="og:image" content="https://gsh4124-cyber.github.io/og-image.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
-<meta property="og:title" content="수도요금 계산기 - 서울·부산 상하수도와 물이용부담금 | 계산모아"><meta property="og:description" content="가정용 계량기 한 대, 한 가구의 월 수도요금을 추정해요. 기본요금과 상수도·하수도·물이용부담금을 따로 볼 수 있어요.">
+<meta property="og:title" content="수도요금 계산기 | 서울·부산 상하수도 요금과 두 달 검침 - 계산모아"><meta property="og:description" content="서울과 부산의 가정용 수도요금을 계산하세요. 두 달치 검침량을 월평균으로 바꾸고 상수도·하수도와 물이용부담금을 구분해 보세요.">
 <meta property="og:url" content="https://gsh4124-cyber.github.io/water.html"><meta property="og:type" content="website"><meta property="og:locale" content="ko_KR">
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "수도요금 계산기", "description": "가정용 계량기 한 대, 한 가구의 월 수도요금을 추정해요. 기본요금과 상수도·하수도·물이용부담금을 따로 볼 수 있어요.", "url": "https://gsh4124-cyber.github.io/water.html", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Any", "inLanguage": "ko", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "KRW"}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "수도요금 계산기", "description": "서울과 부산의 가정용 수도요금을 계산하세요. 두 달치 검침량을 월평균으로 바꾸고 상수도·하수도와 물이용부담금을 구분해 보세요.", "url": "https://gsh4124-cyber.github.io/water.html", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Any", "inLanguage": "ko", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "KRW"}}</script>
 <link rel="icon" href="/favicon.ico" sizes="48x48"><link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="/apple-touch-icon.png"><meta name="theme-color" content="#f2f4f6" media="(prefers-color-scheme: light)"><meta name="theme-color" content="#101318" media="(prefers-color-scheme: dark)">
 <link rel="stylesheet" href="style.css?v=17">
 <link rel="stylesheet" href="living.css?v=1">
-<script src="common.js?v=15"></script>
+<script src="common.js?v=16"></script>
 
 </head>
 <body data-tool="water" data-live="1">
 <header></header>
 <main class="wrap living">
   <h1>수도요금 계산기</h1>
-  <p class="lead">가정용 계량기 한 대, 한 가구의 월 수도요금을 추정해요. 기본요금과 상수도·하수도·물이용부담금을 따로 볼 수 있어요.</p>
+  <p class="lead">서울과 부산의 가정용 수도요금을 계산하세요. 두 달치 검침량을 월평균으로 바꾸고 상수도·하수도와 물이용부담금을 구분해 보세요.</p>
   <form class="card" onsubmit="event.preventDefault();calc()" novalidate>
     <label for="city">가정용 요율</label><select id="city"><option value="seoul">서울 2026</option><option value="seoul27">서울 2027</option><option value="busan">부산 2026</option><option value="custom">기타 · 직접 입력</option></select>
 <div><label for="waterUse">한 달 사용량 (㎥)</label><input type="number" inputmode="decimal" id="waterUse" min="0" max="100000" step="any" value="15" required></div><div id="meterFields"><label for="size">계량기 구경</label><select id="size"><option value="0">15mm</option><option value="1">20mm</option><option value="2">25mm</option></select>
@@ -39,6 +39,8 @@
     <div id="out" class="result"></div>
   </form>
   <section class="card article">
+    <h2>두 달 검침량이 30㎥에서 36㎥로 늘었다면?</h2>
+    <p>월평균 사용량은 15㎥에서 18㎥로 3㎥ 늘어요. 아래 서울 예시의 단가라면 기본료가 같을 때 한 달 차이는 3 × 1,230원 = 3,690원이에요. 고지서가 두 달치라면 <a href="management.html">월 관리비 계산</a>에 한 달분만 넣어 보세요.</p>
     <h2>두 달마다 고지서를 받는다면</h2>
 <p>두 달 동안 30㎥를 썼다면 월평균 15㎥로 계산해 보세요. 서울 2026년 15mm의 경우 기본료 1,080원과 15 × (580 + 480 + 170)원을 합해 한 달 19,530원이에요. 실제 월별 사용량과 검침 주기에 따라 차이가 날 수 있어요.</p>
 <h2>서울과 부산은 무엇이 다른가요?</h2>
