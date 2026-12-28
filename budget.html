@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4925434492393378" crossorigin="anonymous"></script>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>자취 생활비 계산기 - 월세·식비·통신비와 저축 후 잔액 | 계산모아</title>
+<meta name="description" content="월 실수령액에서 고정비와 생활비를 빼고 저축 목표를 맞출 수 있는지 확인해요. 하루에 더 쓸 수 있는 돈도 보여 드려요.">
+<link rel="canonical" href="https://gsh4124-cyber.github.io/budget.html">
+<meta property="og:site_name" content="계산모아"><meta property="og:image" content="https://gsh4124-cyber.github.io/og-image.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
+<meta property="og:title" content="자취 생활비 계산기 - 월세·식비·통신비와 저축 후 잔액 | 계산모아"><meta property="og:description" content="월 실수령액에서 고정비와 생활비를 빼고 저축 목표를 맞출 수 있는지 확인해요. 하루에 더 쓸 수 있는 돈도 보여 드려요.">
+<meta property="og:url" content="https://gsh4124-cyber.github.io/budget.html"><meta property="og:type" content="website"><meta property="og:locale" content="ko_KR">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "자취 생활비 계산기", "description": "월 실수령액에서 고정비와 생활비를 빼고 저축 목표를 맞출 수 있는지 확인해요. 하루에 더 쓸 수 있는 돈도 보여 드려요.", "url": "https://gsh4124-cyber.github.io/budget.html", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Any", "inLanguage": "ko", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "KRW"}}</script>
+<link rel="icon" href="/favicon.ico" sizes="48x48"><link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="/apple-touch-icon.png"><meta name="theme-color" content="#f2f4f6" media="(prefers-color-scheme: light)"><meta name="theme-color" content="#101318" media="(prefers-color-scheme: dark)">
+<link rel="stylesheet" href="style.css?v=17">
+<link rel="stylesheet" href="living.css?v=1">
+<script src="common.js?v=15"></script>
+
+</head>
+<body data-tool="budget" data-live="1">
+<header></header>
+<main class="wrap living">
+  <h1>자취 생활비 계산기</h1>
+  <p class="lead">월 실수령액에서 고정비와 생활비를 빼고 저축 목표를 맞출 수 있는지 확인해요. 하루에 더 쓸 수 있는 돈도 보여 드려요.</p>
+  <form class="card" onsubmit="event.preventDefault();calc()" novalidate>
+    <div class="fields">
+<div><label for="income">월 실수령액 (원)</label><input class="money" id="income" inputmode="numeric" value="2,500,000" required></div>
+<div><label for="goal">월 저축 목표 (원)</label><input class="money" id="goal" inputmode="numeric" value="700,000" required></div>
+<div><label for="rent">월세 (원)</label><input class="money" id="rent" inputmode="numeric" value="550,000" required></div>
+<div><label for="fees">관리비·공과금 (원)</label><input class="money" id="fees" inputmode="numeric" value="150,000" required></div>
+<div><label for="food">식비 (원)</label><input class="money" id="food" inputmode="numeric" value="400,000" required></div>
+<div><label for="transport">교통비 (원)</label><input class="money" id="transport" inputmode="numeric" value="80,000" required></div>
+<div><label for="phone">통신비 (원)</label><input class="money" id="phone" inputmode="numeric" value="50,000" required></div>
+<div><label for="other">그 밖의 생활비 (원)</label><input class="money" id="other" inputmode="numeric" value="200,000" required></div></div>
+<p class="hint">처음 입력된 금액은 계산 예시예요. 매달 나가지 않는 비용은 12개월로 나눠서 넣어 보세요.</p>
+    <button type="submit">계산하기</button>
+    <div id="out" class="result"></div>
+  </form>
+  <section class="card article">
+    <h2>월세가 싼 집이 항상 저렴할까요?</h2>
+<p>월세 50만 원에 관리비 15만 원인 집과 월세 55만 원에 관리비 8만 원인 집을 비교하면 두 번째가 매달 2만 원 저렴해요. 여기에 교통비가 매달 3만 원 더 든다면 첫 번째가 1만 원 저렴해져요.</p>
+<h2>저축 목표와 여유 예산</h2>
+<p>저축은 소비 합계에 포함하지 않아요. 소득에서 생활비와 저축 목표를 뺀 여유 자금을 30일로 나눠 하루 한도를 구해요. 보증금, 이사비와 가구 구입비는 별도 초기 비용으로 남겨 두세요.</p>
+<p><a href="salary.html">연봉 실수령액</a> · <a href="management.html">관리비 합산</a> · <a href="rent.html">전월세 비교</a></p>
+  </section>
+  <section class="card" id="more"></section>
+</main>
+<footer></footer>
+<script src="living-math.js?v=1"></script>
+<script src="living.js?v=1"></script>
+</body>
+</html>

@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4925434492393378" crossorigin="anonymous"></script>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>자동차 유지비 계산기 - 유류비·보험료·자동차세·정비비 | 계산모아</title>
+<meta name="description" content="월 주행거리와 연비로 기름값을 계산해요. 보험료와 세금, 정비비까지 포함한 월평균·연간 유지비를 비교하세요.">
+<link rel="canonical" href="https://gsh4124-cyber.github.io/car.html">
+<meta property="og:site_name" content="계산모아"><meta property="og:image" content="https://gsh4124-cyber.github.io/og-image.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
+<meta property="og:title" content="자동차 유지비 계산기 - 유류비·보험료·자동차세·정비비 | 계산모아"><meta property="og:description" content="월 주행거리와 연비로 기름값을 계산해요. 보험료와 세금, 정비비까지 포함한 월평균·연간 유지비를 비교하세요.">
+<meta property="og:url" content="https://gsh4124-cyber.github.io/car.html"><meta property="og:type" content="website"><meta property="og:locale" content="ko_KR">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "자동차 유지비 계산기", "description": "월 주행거리와 연비로 기름값을 계산해요. 보험료와 세금, 정비비까지 포함한 월평균·연간 유지비를 비교하세요.", "url": "https://gsh4124-cyber.github.io/car.html", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Any", "inLanguage": "ko", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "KRW"}}</script>
+<link rel="icon" href="/favicon.ico" sizes="48x48"><link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="/apple-touch-icon.png"><meta name="theme-color" content="#f2f4f6" media="(prefers-color-scheme: light)"><meta name="theme-color" content="#101318" media="(prefers-color-scheme: dark)">
+<link rel="stylesheet" href="style.css?v=17">
+<link rel="stylesheet" href="living.css?v=1">
+<script src="common.js?v=15"></script>
+
+</head>
+<body data-tool="car" data-live="1">
+<header></header>
+<main class="wrap living">
+  <h1>자동차 유지비 계산기</h1>
+  <p class="lead">월 주행거리와 연비로 기름값을 계산해요. 보험료와 세금, 정비비까지 포함한 월평균·연간 유지비를 비교하세요.</p>
+  <form class="card" onsubmit="event.preventDefault();calc()" novalidate>
+    <div class="fields">
+<div><label for="km">월 주행거리 (km)</label><input type="number" inputmode="numeric" id="km" min="0" max="100000" step="1" value="1000" required></div>
+<div><label for="efficiency">실연비 (km/L)</label><input type="number" inputmode="decimal" id="efficiency" min="0.1" max="1000" step="any" value="12" required></div>
+<div><label for="fuelPrice">유가 (원/L)</label><input type="number" inputmode="decimal" id="fuelPrice" min="0" max="100000" step="any" value="1700" required></div>
+<div><label for="parking">월 주차비 (원)</label><input class="money" id="parking" inputmode="numeric" value="50,000" required></div>
+<div><label for="toll">월 통행료 (원)</label><input class="money" id="toll" inputmode="numeric" value="30,000" required></div>
+<div><label for="insurance">연 보험료 (원)</label><input class="money" id="insurance" inputmode="numeric" value="900,000" required></div>
+<div><label for="tax">연 자동차세 (원)</label><input class="money" id="tax" inputmode="numeric" value="300,000" required></div>
+<div><label for="repairs">연 정비비 (원)</label><input class="money" id="repairs" inputmode="numeric" value="600,000" required></div></div>
+<p class="hint">휘발유·경유·LPG 차량 기준이에요. 보험료, 자동차세, 정비비에는 1년치를 넣으세요.</p>
+    <button type="submit">계산하기</button>
+    <div id="out" class="result"></div>
+  </form>
+  <section class="card article">
+    <h2>출퇴근 거리가 바뀌면</h2>
+<p>왕복 20km가 늘어나고 월 20일을 출근한다면 월 주행거리에 400km를 더하세요. 연비가 10km/L라면 매달 40L가 더 필요하고, L당 1,700원일 때 월 68,000원이 늘어요.</p>
+<h2>매달 쓰는 돈과 1년에 한 번 내는 돈</h2>
+<p>주유비는 주행거리를 실연비로 나누고 유가를 곱해 원 단위로 반올림해요. 주유비·주차비·통행료 12개월분에 연간 비용을 더한 뒤 12로 나눠 월평균을 표시해요. 차량 구입비, 할부금과 감가상각은 제외해요.</p>
+<p>세액을 모르면 <a href="cartax.html">자동차세 계산기</a>에서 차량 연식과 배기량으로 확인하세요. 소득에서 차가 차지하는 비중은 <a href="budget.html">생활비 계산기</a>에서 비교해 보세요.</p>
+  </section>
+  <section class="card" id="more"></section>
+</main>
+<footer></footer>
+<script src="living-math.js?v=1"></script>
+<script src="living.js?v=1"></script>
+</body>
+</html>

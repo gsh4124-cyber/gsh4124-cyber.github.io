@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4925434492393378" crossorigin="anonymous"></script>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>관리비 계산기 - 아파트·원룸 공과금 합계와 인원별 분담 | 계산모아</title>
+<meta name="description" content="한 달 관리비와 따로 내는 전기·수도·가스 요금을 합산해요. 함께 사는 사람 수를 넣으면 각자 낼 금액도 보여 드려요.">
+<link rel="canonical" href="https://gsh4124-cyber.github.io/management.html">
+<meta property="og:site_name" content="계산모아"><meta property="og:image" content="https://gsh4124-cyber.github.io/og-image.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
+<meta property="og:title" content="관리비 계산기 - 아파트·원룸 공과금 합계와 인원별 분담 | 계산모아"><meta property="og:description" content="한 달 관리비와 따로 내는 전기·수도·가스 요금을 합산해요. 함께 사는 사람 수를 넣으면 각자 낼 금액도 보여 드려요.">
+<meta property="og:url" content="https://gsh4124-cyber.github.io/management.html"><meta property="og:type" content="website"><meta property="og:locale" content="ko_KR">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "관리비 계산기", "description": "한 달 관리비와 따로 내는 전기·수도·가스 요금을 합산해요. 함께 사는 사람 수를 넣으면 각자 낼 금액도 보여 드려요.", "url": "https://gsh4124-cyber.github.io/management.html", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Any", "inLanguage": "ko", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "KRW"}}</script>
+<link rel="icon" href="/favicon.ico" sizes="48x48"><link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="/apple-touch-icon.png"><meta name="theme-color" content="#f2f4f6" media="(prefers-color-scheme: light)"><meta name="theme-color" content="#101318" media="(prefers-color-scheme: dark)">
+<link rel="stylesheet" href="style.css?v=17">
+<link rel="stylesheet" href="living.css?v=1">
+<script src="common.js?v=15"></script>
+
+</head>
+<body data-tool="management" data-live="1">
+<header></header>
+<main class="wrap living">
+  <h1>관리비 계산기</h1>
+  <p class="lead">한 달 관리비와 따로 내는 전기·수도·가스 요금을 합산해요. 함께 사는 사람 수를 넣으면 각자 낼 금액도 보여 드려요.</p>
+  <form class="card" onsubmit="event.preventDefault();calc()" novalidate>
+    <p class="hint">이미 관리비에 들어간 항목은 아래에 0원을 넣어 중복을 피하세요.</p>
+<div class="fields">
+<div><label for="commonFee">일반·공용 관리비 (원)</label><input class="money" id="commonFee" inputmode="numeric" value="80,000" required></div>
+<div><label for="electricFee">전기 (원)</label><input class="money" id="electricFee" inputmode="numeric" value="45,000" required></div>
+<div><label for="waterFee">수도 (원)</label><input class="money" id="waterFee" inputmode="numeric" value="15,000" required></div>
+<div><label for="gasFee">도시가스 (원)</label><input class="money" id="gasFee" inputmode="numeric" value="30,000" required></div>
+<div><label for="heatFee">난방·온수 (원)</label><input class="money" id="heatFee" inputmode="numeric" value="0" required></div>
+<div><label for="otherFee">기타 비용 (원)</label><input class="money" id="otherFee" inputmode="numeric" value="0" required></div></div>
+<div><label for="people">함께 나눌 인원 (명)</label><input type="number" inputmode="numeric" id="people" min="1" max="1000" step="1" value="2" required></div>
+    <button type="submit">계산하기</button>
+    <div id="out" class="result"></div>
+  </form>
+  <section class="card article">
+    <h2>관리비에 수도가 포함된 원룸이라면</h2>
+<p>수도 포함 관리비가 8만 원이고 전기료 4만 원과 가스비 3만 원을 따로 냈다면 수도 칸은 0원이에요. 한 달 합계는 15만 원이고 두 사람이 똑같이 나누면 7만 5천 원씩이에요.</p>
+<h2>한 달 기준으로 맞춰 주세요</h2>
+<p>두 달치 수도요금은 사용 기간에 맞게 한 달분으로 나누어 넣으세요. 도시가스 개별난방이라면 같은 비용을 난방 칸에 또 넣지 마세요. 입주일이 다른 사람끼리의 일할 정산은 포함하지 않아요.</p>
+<p>고지서가 나오기 전에는 <a href="electric.html">전기</a> · <a href="gas.html">도시가스</a> · <a href="water.html">수도</a> 예상액을 계산해 보세요. 합계는 <a href="budget.html">자취 생활비</a>에 넣을 수 있어요.</p>
+  </section>
+  <section class="card" id="more"></section>
+</main>
+<footer></footer>
+<script src="living-math.js?v=1"></script>
+<script src="living.js?v=1"></script>
+</body>
+</html>

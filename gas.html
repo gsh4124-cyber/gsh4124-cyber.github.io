@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4925434492393378" crossorigin="anonymous"></script>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>도시가스 요금 계산기 - 서울·경기 난방비와 고지서 단가 | 계산모아</title>
+<meta name="description" content="한 달 가스 사용량과 고지서 단가로 난방비를 예상해요. 사용량을 10% 줄였을 때의 차이도 볼 수 있어요.">
+<link rel="canonical" href="https://gsh4124-cyber.github.io/gas.html">
+<meta property="og:site_name" content="계산모아"><meta property="og:image" content="https://gsh4124-cyber.github.io/og-image.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
+<meta property="og:title" content="도시가스 요금 계산기 - 서울·경기 난방비와 고지서 단가 | 계산모아"><meta property="og:description" content="한 달 가스 사용량과 고지서 단가로 난방비를 예상해요. 사용량을 10% 줄였을 때의 차이도 볼 수 있어요.">
+<meta property="og:url" content="https://gsh4124-cyber.github.io/gas.html"><meta property="og:type" content="website"><meta property="og:locale" content="ko_KR">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "도시가스 요금 계산기", "description": "한 달 가스 사용량과 고지서 단가로 난방비를 예상해요. 사용량을 10% 줄였을 때의 차이도 볼 수 있어요.", "url": "https://gsh4124-cyber.github.io/gas.html", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Any", "inLanguage": "ko", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "KRW"}}</script>
+<link rel="icon" href="/favicon.ico" sizes="48x48"><link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="/apple-touch-icon.png"><meta name="theme-color" content="#f2f4f6" media="(prefers-color-scheme: light)"><meta name="theme-color" content="#101318" media="(prefers-color-scheme: dark)">
+<link rel="stylesheet" href="style.css?v=17">
+<link rel="stylesheet" href="living.css?v=1">
+<script src="common.js?v=15"></script>
+
+</head>
+<body data-tool="gas" data-live="1">
+<header></header>
+<main class="wrap living">
+  <h1>도시가스 요금 계산기</h1>
+  <p class="lead">한 달 가스 사용량과 고지서 단가로 난방비를 예상해요. 사용량을 10% 줄였을 때의 차이도 볼 수 있어요.</p>
+  <form class="card" onsubmit="event.preventDefault();calc()" novalidate>
+    <div><label for="volume">월 사용량 (㎥)</label><input type="number" inputmode="decimal" id="volume" min="0" max="100000" step="any" value="50" required></div><label for="gasCity">주택용 요금표 · 2026년 12월</label><select id="gasCity"><option value="seoul">서울</option><option value="gyeonggi">경기 · 코원</option><option value="custom">고지서 직접 입력</option></select>
+<div class="fields">
+<div><label for="gasRate">단가 (원/MJ)</label><input type="number" inputmode="decimal" id="gasRate" min="0" max="10000" step="any" value="22.5268" required></div>
+<div><label for="gasFixed">월 기본료 (원)</label><input class="money" id="gasFixed" inputmode="numeric" value="1,250" required></div></div>
+<div class="fields">
+<div><label for="factor">온압보정계수</label><input type="number" inputmode="decimal" id="factor" min="0.1" max="2" step="any" value="1" required></div>
+<div><label for="heat">평균열량 (MJ/㎥)</label><input type="number" inputmode="decimal" id="heat" min="1" max="100" step="any" value="42.5" required></div></div>
+<p class="hint">계수 1과 열량 42.5는 예시예요. 지역·검침월이 다르면 고지서의 세전 단가와 기본료까지 바꿔 주세요.</p>
+<div><label for="replacement">계량기 교체비 등 세전 비용 (원)</label><input class="money" id="replacement" inputmode="numeric" value="0" required></div>
+    <button type="submit">계산하기</button>
+    <div id="out" class="result"></div>
+  </form>
+  <section class="card article">
+    <h2>검침 숫자로 사용량 알아보기</h2>
+<p>이번 지침이 1,280㎥이고 지난 지침이 1,230㎥라면 차이인 50㎥를 넣으세요. 이미 열량으로 표시된 MJ 수치는 부피 칸에 넣지 마세요.</p>
+<h2>고지서와 맞춰 보는 순서</h2>
+<p>사용량에 온압보정계수와 월 평균열량을 곱하면 사용 열량이 돼요. 여기에 MJ당 단가를 곱하고 기본료와 교체비를 더한 뒤 부가세 10%를 적용해요. 사용료는 원 미만을 버리고 부가세는 원 단위 반올림, 총액은 10원 미만을 버린 예상치예요.</p>
+<p>한 달 전체에 같은 단가를 적용해요. 월 중 요금 변경, 경감, 미납액과 지역난방은 제외해요. 다른 지역은 직접 입력을 고른 뒤 고지서 값을 사용하세요.</p>
+<p class="source">2026년 12월 1일 단가 · <a href="https://www.seoulgas.co.kr/mobile/payment/gasPayTable">서울도시가스</a> · <a href="https://www.skens.com/koone/rate/guide.do?regionSeq=275">코원에너지서비스 경기</a> · <a href="https://www.seoulgas.co.kr/mobile/customer/infoGasPay">계산 방식</a></p>
+  </section>
+  <section class="card" id="more"></section>
+</main>
+<footer></footer>
+<script src="living-math.js?v=1"></script>
+<script src="living.js?v=1"></script>
+</body>
+</html>

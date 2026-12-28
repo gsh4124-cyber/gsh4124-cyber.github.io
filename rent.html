@@ -27,7 +27,7 @@
 #rent-offer-error { color: var(--warn); font-weight: 700; }
 @media (max-width: 420px) { .rent-offer-fields { grid-template-columns: 1fr; } .rent-offer-result table { font-size: .875rem; } }
 </style>
-<script src="common.js?v=14"></script>
+<script src="common.js?v=15"></script>
 <script src="rec.js?v=3" defer></script>
 </head>
 <body data-live="1">
@@ -106,7 +106,8 @@
     </div>
   </div>
 </section>
-<div class="wrap"><section class="card" id="more"></section></div>
+<div class="wrap"><p class="card"><a href="budget.html">월세를 포함한 자취 생활비 계산하기 →</a></p>
+  <section class="card" id="more"></section></div>
 <footer></footer>
 <script>
 function mode(){const v=document.getElementById("d").value;document.getElementById("j2w").style.display=v==="j2w"?"":"none";document.getElementById("w2j").style.display=v==="w2j"?"":"none";}

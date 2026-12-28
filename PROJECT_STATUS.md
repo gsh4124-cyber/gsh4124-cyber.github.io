@@ -1,6 +1,6 @@
 # PROJECT STATUS — 계산모아 (Calculatormoa)
 
-- 마지막 기술상태 갱신: 2026-12-10
+- 마지막 기술상태 갱신: 2026-12-28
 - 저장소 역할: `gsh4124-cyber/gsh4124-cyber.github.io`의 `main`이 계산모아의 실제 코드·배포 원본. GitHub Pages가 `main`을 그대로 배포한다(빌드 단계 없음, `.nojekyll`).
 - 다른 페이지 제품(랜덤뽑기·성경 읽기·DEVICE CHECKUP)은 `gsh4124-cyber/page-tools`에 있다. 운영 브라우저 확인 도구(`.github/qa/open.mjs`)도 그 저장소에 있다.
 - 상위 사업구조·다음 행동의 원본은 황제 Vault와 Supabase `hwangje_ops` / project key `vibecoding`이다. 이 문서에 복제하지 않는다.
@@ -10,6 +10,13 @@
 - 계산기마다 HTML 파일 하나(`bmi.html`, `electric.html` …). 모든 페이지가 `style.css`와 `common.js`를 공유한다.
 - 머리글·발자국(위치 표시)·푸터는 `common.js`가 페이지에 넣는다. 머리글을 HTML에 직접 쓰지 않는다.
 - 캐시 갱신은 `style.css?v=`·`common.js?v=` 쿼리 버전으로 한다. 공유 파일을 바꾸면 모든 페이지의 버전을 함께 올린다.
+
+## 2026-12-28 생활비·공과금 및 기념일
+
+- `common.js?v=15`와 홈의 정적 목록에 생활비·공과금 7개, 날짜·근무의 기념일 1개를 연결했다. 기존 전기요금과 D-day 주소는 유지한다.
+- 계절별 전기 단가, 감면, 지역별 수도 요율 및 달력 계산은 `living-math.js`, 입력과 결과는 `living.js`, 전용 스타일은 `living.css`에서 관리한다. 8개 HTML에 공통으로 연결하므로 수정 시 해당 파일의 쿼리 버전을 함께 갱신한다.
+- 도시가스 2026년 12월 서울·경기 코원 단가는 `gas.html`과 `living.js`, 부산 부담금 선택지는 `water.html`에 있다. 요금표 개정 시 각 페이지의 출처와 적용일, 예시, 테스트를 함께 확인한다. 서울 2027년은 하수도 인상만 적용한 비교다.
+- `node --test tests/living.test.cjs`로 요금 경계, 기념일과 주요 계산 예제를 확인한다.
 
 ## 2026-12-10 찾기·결과 화면 개선 (dbdb96b)
 

@@ -20,13 +20,20 @@ const CALCS = [
   ["dday.html", "날짜·D-day 계산기", "며칠 남았는지, 며칠 후", "date", "D"],
   ["age.html", "만나이 계산기", "만나이·연나이·띠·D-day", "date", "나이"],
   ["leave.html", "연차 계산기", "입사일 기준 연차 일수", "date", "연차"],
+  ["anniversary.html", "기념일 계산기", "100일·200일·1주년 달력", "date", "기념", 1],
+  ["electric.html", "전기요금 계산기", "주택용 저압·고압, 누진제와 복지 할인", "bills", "kWh", 1],
+  ["appliance.html", "가전제품 전기료 계산기", "에어컨·컴퓨터·전기장판 사용 시간별 요금", "bills", "W", 1],
+  ["gas.html", "도시가스 요금 계산기", "서울·경기 난방비와 고지서 단가", "bills", "가스", 1],
+  ["water.html", "수도요금 계산기", "서울·부산 상하수도와 물이용부담금", "bills", "수도", 1],
+  ["management.html", "관리비 계산기", "아파트·원룸 공과금 합계와 인원별 분담", "bills", "관리", 1],
+  ["budget.html", "자취 생활비 계산기", "월세·식비·통신비와 저축 후 잔액", "bills", "자취", 1],
+  ["car.html", "자동차 유지비 계산기", "유류비·보험료·자동차세·정비비", "bills", "차량", 1],
   ["percent.html", "퍼센트 계산기", "비율·증감률·%p 계산", "life", "%"],
   ["discount.html", "할인율 계산기", "할인 가격·할인율 역산", "life", "할인"],
-  ["electric.html", "전기요금 계산기", "주택용 누진제·여름철 요금", "life", "kWh", 1],
   ["bmi.html", "BMI 계산기", "체질량지수·비만도", "life", "BMI"],
   ["charcount.html", "글자수 세기", "공백 포함·제외, 바이트", "life", "가A"],
 ];
-const GROUPS = [["money", "돈·세금"], ["home", "집·부동산"], ["date", "날짜·근무"], ["life", "생활"]];
+const GROUPS = [["money", "돈·세금"], ["home", "집·부동산"], ["date", "날짜·근무"], ["bills", "생활비·공과금"], ["life", "생활"]];
 
 // 계산기 검색: 홈 검색창과 머리글의 '계산기 찾기'가 같은 규칙을 쓴다.
 const CALC_ALIASES = {
@@ -36,13 +43,20 @@ const CALC_ALIASES = {
   "rent.html": ["전세", "월세 전환", "보증금 전환"],
   "area.html": ["제곱미터", "m²", "m2", "평수 변환"],
   "dday.html": ["디데이"],
-  "electric.html": ["전기세", "전기료"]
+  "anniversary.html": ["연애", "커플", "사귄날", "결혼기념일", "아기 백일", "몇일째", "며칠째", "백일", "천일", "1000일"],
+  "electric.html": ["전기세", "전기료", "전력량", "아파트 전기", "누진세"],
+  "appliance.html": ["가전 전기세", "냉장고", "전기히터", "에어컨 전기세", "전기장판 전기료", "컴퓨터 전기세", "소비전력"],
+  "gas.html": ["가스비", "가스요금", "난방비", "보일러", "도시가스비"],
+  "water.html": ["수도세", "수돗물", "물세", "상수도", "하수도", "수도료"],
+  "management.html": ["관리비 나누기", "공과금 합산", "공과금 계산기", "룸메이트", "관리비 정산", "아파트관리비"],
+  "budget.html": ["월 생활비", "생활비 계산기", "1인 가구", "가계부", "자취비용", "저축 목표", "월예산"],
+  "car.html": ["차량 유지비", "기름값", "주유비", "연비", "유류비 계산기", "차 유지비", "차량유지비"]
 };
 const normalizeQuery = text => text.normalize("NFKC").toLowerCase().replace(/\s+/g, "");
 function findCalcs(query) {
   const search = query.normalize("NFKC").toLowerCase();
   const term = normalizeQuery(search);
-  const matches = (t, [file, name, description]) => normalizeQuery(name + description).includes(t)
+  const matches = (t, [file, name, description, group]) => (group === "bills" && /^(생활비·공과금|생활비공과금|공과금)$/.test(t)) || normalizeQuery(name + description).includes(t)
     || (CALC_ALIASES[file] ?? []).some(alias => normalizeQuery(alias + " 계산기").includes(t));
   let results = CALCS.filter(calc => matches(term, calc));
   if (!results.length) {
@@ -56,7 +70,8 @@ function findCalcs(query) {
 function groupedHTML(results, current) {
   return GROUPS.map(([k, name]) => {
     const items = results.filter(c => c[3] === k);
-    return items.length ? `<section class="group"><h2>${name}</h2><div class="grid">${items.map(c => tileHTML(c, current)).join("")}</div></section>` : "";
+    const anchor = k === "bills" && current === undefined ? ' id="group-bills" style="scroll-margin-top:80px"' : "";
+    return items.length ? `<section class="group"${anchor}><h2>${name}</h2><div class="grid">${items.map(c => tileHTML(c, current)).join("")}</div></section>` : "";
   }).join("");
 }
 // 연봉 3,000만 같은 예시 페이지도 원래 계산기(salary.html)에 속한다.
@@ -363,6 +378,10 @@ document.addEventListener("DOMContentLoaded", () => {
   document.querySelectorAll("main select").forEach(sel => {
     if (sel.options.length > 5) return;
     const box = document.createElement("div"); box.className = "chips"; box.id = sel.id + "-chips";
+    if (sel.labels?.length) {
+      box.setAttribute("role", "group");
+      box.setAttribute("aria-label", sel.labels[0].textContent);
+    }
     [...sel.options].forEach(o => { const b = document.createElement("button"); b.type = "button"; b.dataset.v = o.value; b.textContent = o.textContent;
       b.setAttribute("aria-pressed", o.value === sel.value);
       b.addEventListener("click", () => { sel.value = o.value; sel.dispatchEvent(new Event("change")); }); box.append(b); });

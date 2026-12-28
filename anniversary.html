@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4925434492393378" crossorigin="anonymous"></script>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>기념일 계산기 - 100일·200일·1주년 달력 | 계산모아</title>
+<meta name="description" content="처음 만난 날이나 태어난 날을 넣어 보세요. 오늘이 며칠째인지, 다음 기념일이 언제인지 한눈에 볼 수 있어요.">
+<link rel="canonical" href="https://gsh4124-cyber.github.io/anniversary.html">
+<meta property="og:site_name" content="계산모아"><meta property="og:image" content="https://gsh4124-cyber.github.io/og-image.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
+<meta property="og:title" content="기념일 계산기 - 100일·200일·1주년 달력 | 계산모아"><meta property="og:description" content="처음 만난 날이나 태어난 날을 넣어 보세요. 오늘이 며칠째인지, 다음 기념일이 언제인지 한눈에 볼 수 있어요.">
+<meta property="og:url" content="https://gsh4124-cyber.github.io/anniversary.html"><meta property="og:type" content="website"><meta property="og:locale" content="ko_KR">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "기념일 계산기", "description": "처음 만난 날이나 태어난 날을 넣어 보세요. 오늘이 며칠째인지, 다음 기념일이 언제인지 한눈에 볼 수 있어요.", "url": "https://gsh4124-cyber.github.io/anniversary.html", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Any", "inLanguage": "ko", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "KRW"}}</script>
+<link rel="icon" href="/favicon.ico" sizes="48x48"><link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="/apple-touch-icon.png"><meta name="theme-color" content="#f2f4f6" media="(prefers-color-scheme: light)"><meta name="theme-color" content="#101318" media="(prefers-color-scheme: dark)">
+<link rel="stylesheet" href="style.css?v=17">
+<link rel="stylesheet" href="living.css?v=1">
+<script src="common.js?v=15"></script>
+
+</head>
+<body data-tool="anniversary" data-live="1">
+<header></header>
+<main class="wrap living">
+  <h1>기념일 계산기</h1>
+  <p class="lead">처음 만난 날이나 태어난 날을 넣어 보세요. 오늘이 며칠째인지, 다음 기념일이 언제인지 한눈에 볼 수 있어요.</p>
+  <form class="card" onsubmit="event.preventDefault();calc()" novalidate>
+    <label for="start">시작일 · 첫날을 1일로 계산</label><input type="date" id="start" required min="1900-01-01" max="2200-12-31"><div><label for="nth">달력에 추가할 기념일 (일째)</label><input type="number" inputmode="numeric" id="nth" min="1" max="100000" step="1" value="100" required></div><div class="preset" data-fill="nth"><button type="button" data-amount="100">100일</button><button type="button" data-amount="200">200일</button><button type="button" data-amount="365">365일</button><button type="button" data-amount="1000">1,000일</button></div>
+    <button type="submit">계산하기</button>
+    <div id="out" class="result"></div>
+  </form>
+  <section class="card article">
+    <h2>100일과 1주년은 어떻게 셀까요?</h2>
+<p>2026년 1월 1일에 만났다면 1월 1일이 첫날이에요. 99일을 더한 4월 10일이 100일이고, 365일째는 12월 31일이에요. 1주년은 다음 해 같은 날짜인 2027년 1월 1일이에요.</p>
+<h2>윤년과 다음 기념일</h2>
+<p>2월 29일에 시작했다면 평년에는 2월 28일을 주년으로 표시해요. 달력에는 주요 기념일과 가장 가까운 100일 단위 기념일, 직접 지정한 날짜가 시간순으로 나와요. D+는 지난 날, D-는 남은 날이에요.</p>
+<p>첫날을 빼고 시험일까지 남은 날짜를 세려면 <a href="dday.html">날짜·D-day 계산기</a>를 이용하세요.</p>
+  </section>
+  <section class="card" id="more"></section>
+</main>
+<footer></footer>
+<script src="living-math.js?v=1"></script>
+<script src="living.js?v=1"></script>
+</body>
+</html>
