@@ -13,7 +13,7 @@
 <link rel="icon" href="/favicon.ico" sizes="48x48"><link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="/apple-touch-icon.png"><meta name="theme-color" content="#f2f4f6" media="(prefers-color-scheme: light)"><meta name="theme-color" content="#101318" media="(prefers-color-scheme: dark)">
 <link rel="stylesheet" href="style.css?v=17">
 <script src="common.js?v=16"></script>
-</head>
+<style>.vat-result-ad:has(ins[data-ad-status="filled"]){margin-block:52px}.vat-result-ad:has(ins[data-ad-status="filled"])::before{content:"광고";display:block;text-align:center;font-size:12px;margin-bottom:8px}</style></head>
 <body data-live="1">
 <header></header>
 <main class="wrap">
@@ -26,7 +26,15 @@
     <button onclick="calc()">계산하기</button><div class="result" id="out"></div>
   </div>
 
-<div class="manual-ad vat-result-ad">
+
+  <section class="card article">
+    <h2>부가세 계산 방법</h2><ul><li>부가세 = 공급가액 × 10%</li><li>합계금액 = 공급가액 × 1.1</li><li>합계금액에서 공급가액 구하기 = 합계금액 ÷ 1.1 (원 단위 미만 버림)</li></ul>
+    <h2>부가세 포함 110만 원이면 공급가액은 얼마인가요?</h2><p>일반과세 10% 기준으로 1,100,000원을 1.1로 나누면 공급가액은 <strong>1,000,000원</strong>, 부가세는 <strong>100,000원</strong>이에요. 견적서에 ‘부가세 별도 110만 원’이라고 적혀 있으면 부가세 110,000원을 더해 합계가 1,210,000원이 됩니다. <a href="https://www.nts.go.kr/nts/cm/cntnts/cntntsView.do?cntntsId=7696&amp;mi=2274">국세청 부가가치세 세액계산 안내</a></p>
+    <h2>자주 묻는 질문</h2><h3 style="font-size:15px;margin:16px 0 4px">간이과세자도 10%인가요?</h3><p>간이과세자는 업종별 부가가치율을 곱해 계산하므로 실제 납부세액은 더 적어요. 이 계산기는 일반과세 10% 기준이에요.</p><h3 style="font-size:15px;margin:16px 0 4px">원 단위 끝수는 어떻게 하나요?</h3><p>보통 공급가액의 원 미만은 버리고, 부가세는 합계금액에서 공급가액을 뺀 값으로 맞춰요.</p>
+  </section>
+  <section class="card" id="more"></section>
+
+<div class="manual-ad vat-result-ad" role="complementary" aria-label="광고">
   <ins class="adsbygoogle" style="display:block"
        data-ad-client="ca-pub-4925434492393378"
        data-ad-slot="3383275333" data-ad-format="horizontal"
@@ -37,13 +45,6 @@
     (window.adsbygoogle = window.adsbygoogle || []).push({});
   }
 </script>
-  <section class="card article">
-    <h2>부가세 계산 방법</h2><ul><li>부가세 = 공급가액 × 10%</li><li>합계금액 = 공급가액 × 1.1</li><li>합계금액에서 공급가액 구하기 = 합계금액 ÷ 1.1 (원 단위 미만 버림)</li></ul>
-    <h2>부가세 포함 110만 원이면 공급가액은 얼마인가요?</h2><p>일반과세 10% 기준으로 1,100,000원을 1.1로 나누면 공급가액은 <strong>1,000,000원</strong>, 부가세는 <strong>100,000원</strong>이에요. 견적서에 ‘부가세 별도 110만 원’이라고 적혀 있으면 부가세 110,000원을 더해 합계가 1,210,000원이 됩니다. <a href="https://www.nts.go.kr/nts/cm/cntnts/cntntsView.do?cntntsId=7696&amp;mi=2274">국세청 부가가치세 세액계산 안내</a></p>
-    <h2>자주 묻는 질문</h2><h3 style="font-size:15px;margin:16px 0 4px">간이과세자도 10%인가요?</h3><p>간이과세자는 업종별 부가가치율을 곱해 계산하므로 실제 납부세액은 더 적어요. 이 계산기는 일반과세 10% 기준이에요.</p><h3 style="font-size:15px;margin:16px 0 4px">원 단위 끝수는 어떻게 하나요?</h3><p>보통 공급가액의 원 미만은 버리고, 부가세는 합계금액에서 공급가액을 뺀 값으로 맞춰요.</p>
-  </section>
-  <section class="card" id="more"></section>
-
 </main>
 <footer></footer>
 <script>

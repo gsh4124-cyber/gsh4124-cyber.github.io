@@ -61,11 +61,18 @@ const living = (() => {
     const w=num('watts'), h=num('hours'), d=num('days'), base=num('baseline');
     const forecast = hours => livingMath.appliance(w,hours,d,base,num('month'),value('contract'));
     const {use,before,after,increase}=forecast(h);
+    const hours = [...new Set([h, Math.max(0,h-1), h/2])].sort((a,b)=>b-a);
+    const comparisons = hours.map(time => {
+      const bill = forecast(time);
+      const saving = increase - bill.increase;
+      return cost('하루 '+format(time)+'시간 · 월 '+format(bill.use)+'kWh 추가',bill.increase)
+        + (time<h ? hint('현재보다 월 '+won(saving)+' 절약 · 가구 전체 '+bill.after.step+'단계') : '');
+    }).join('');
     return big('한 달 추가 전기료','약 '+won(increase))
       + kv('기기 사용량',format(use)+'kWh')+kv('누진 구간',before.step+'단계 → '+after.step+'단계')
       + cost('사용 전 · '+format(base)+'kWh',before.total)
       + cost('사용 후 · '+format(base+Math.round(use))+'kWh',after.total)
-      + cost('하루 '+format(Math.min(h,1))+'시간 줄이면 절약', increase-forecast(Math.max(0,h-1)).increase)
+      + (hours.length > 1 ? '<h2 class="subhead">사용 시간별 월 추가 요금</h2>'+comparisons : '')
       + hint(`${format(w)}W × ${format(h)}시간 × ${d}일 ÷ 1,000 = ${format(use)}kWh. 요금에는 반올림한 월 사용량을 적용했어요.`);
   }
   function gas() {
